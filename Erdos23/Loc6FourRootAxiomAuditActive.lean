@@ -1,0 +1,2 @@
+import Erdos23.Loc6FourEmptyRootGraph22
+#print axioms Erdos23.loc6_four_empty_root_graph22_matrix_exact

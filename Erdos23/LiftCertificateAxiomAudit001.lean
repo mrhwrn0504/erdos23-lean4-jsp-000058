@@ -1,0 +1,25 @@
+import Erdos23.LiftCertificateReplay001
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_sources_batch_00
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_witnesses_batch_00
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_cache_batch_00
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_sources_batch_01
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_witnesses_batch_01
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_cache_batch_01
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_sources_batch_02
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_witnesses_batch_02
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_cache_batch_02
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_sources_batch_03
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_witnesses_batch_03
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_cache_batch_03
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_sources_batch_04
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_witnesses_batch_04
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_cache_batch_04
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_sources_batch_05
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_witnesses_batch_05
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_cache_batch_05
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_sources_batch_06
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_witnesses_batch_06
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_cache_batch_06
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_sources_batch_07
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_witnesses_batch_07
+#print axioms Erdos23.LiftCertificateReplay001.chunk001_cache_batch_07

@@ -1,0 +1,1639 @@
+module
+public import Erdos23.LPQSparseCertificateCommon
+public import Erdos23.LPQSparseCertificateSoundness
+public section
+namespace Erdos23
+
+def lpqK8Cert0048 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 154,
+  edges := [(0, 5), (1, 5), (2, 6), (3, 4), (3, 6), (4, 7), (5, 7), (6, 7)],
+  sideColors := [0, 0, 0, 0, 1, 1, 1, 0].map (fun x => x != 0),
+  distances := [0, 2, 4, 4, 3, 1, 3, 2, 2, 0, 4, 4, 3, 1, 3, 2, 4, 4, 0, 2, 3, 3, 1, 2, 4, 4, 2, 0, 1, 3, 1, 2, 3, 3, 3, 1, 0, 2, 2, 1, 1, 1, 3, 3, 2, 0, 2, 1, 3, 3, 1, 1, 2, 2, 0, 1, 2, 2, 2, 2, 1, 1, 1, 0],
+  parents := [0, 5, 6, 4, 7, 0, 7, 5, 5, 1, 6, 4, 7, 1, 7, 5, 5, 5, 2, 6, 3, 7, 2, 6, 5, 5, 6, 3, 3, 7, 3, 4, 5, 5, 6, 4, 4, 7, 3, 4, 5, 5, 6, 4, 7, 5, 7, 5, 5, 5, 6, 6, 3, 7, 6, 6, 5, 5, 6, 4, 7, 7, 7, 7],
+  demands := [(0, 2), (0, 3), (1, 2), (1, 3)],
+  weights := [25, 25, 25, 25],
+  dualCuts := [(110, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0048_valid : lpqSparseCertificateCheck lpqK8Cert0048 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0048_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0048 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0048_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0048.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0048 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0048 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0048 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0048 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0048 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0048 lpqK8Cert0048_semantic_valid) s
+
+theorem lpqK8Cert0048_real_primal_bound (x : Fin lpqK8Cert0048.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0048 x) :
+    lpqSparsePrimalObjective lpqK8Cert0048 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0048 lpqK8Cert0048_valid x h
+
+def lpqK8Cert0049 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 156,
+  edges := [(0, 6), (1, 6), (2, 3), (2, 4), (3, 7), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 0, 1, 0, 0, 0, 1, 1].map (fun x => x != 0),
+  distances := [0, 2, 5, 4, 4, 2, 1, 3, 2, 0, 5, 4, 4, 2, 1, 3, 5, 5, 0, 1, 1, 3, 4, 2, 4, 4, 1, 0, 2, 2, 3, 1, 4, 4, 1, 2, 0, 2, 3, 1, 2, 2, 3, 2, 2, 0, 1, 1, 1, 1, 4, 3, 3, 1, 0, 2, 3, 3, 2, 1, 1, 1, 2, 0],
+  parents := [0, 6, 3, 7, 7, 6, 0, 5, 6, 1, 3, 7, 7, 6, 1, 5, 6, 6, 2, 2, 2, 7, 5, 3, 6, 6, 3, 3, 2, 7, 5, 3, 6, 6, 4, 2, 4, 7, 5, 4, 6, 6, 3, 7, 7, 5, 5, 5, 6, 6, 3, 7, 7, 6, 6, 5, 6, 6, 3, 7, 7, 7, 5, 7],
+  demands := [(0, 3), (0, 4), (1, 3), (1, 4), (2, 6)],
+  weights := [25, 25, 25, 25, 25],
+  dualCuts := [(78, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0049_valid : lpqSparseCertificateCheck lpqK8Cert0049 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0049_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0049 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0049_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0049.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0049 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0049 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0049 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0049 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0049 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0049 lpqK8Cert0049_semantic_valid) s
+
+theorem lpqK8Cert0049_real_primal_bound (x : Fin lpqK8Cert0049.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0049 x) :
+    lpqSparsePrimalObjective lpqK8Cert0049 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0049 lpqK8Cert0049_valid x h
+
+def lpqK8Cert0050 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 159,
+  edges := [(0, 5), (1, 5), (2, 6), (3, 6), (3, 7), (4, 6), (4, 7), (5, 7)],
+  sideColors := [0, 0, 1, 1, 1, 1, 0, 0].map (fun x => x != 0),
+  distances := [0, 2, 5, 3, 3, 1, 4, 2, 2, 0, 5, 3, 3, 1, 4, 2, 5, 5, 0, 2, 2, 4, 1, 3, 3, 3, 2, 0, 2, 2, 1, 1, 3, 3, 2, 2, 0, 2, 1, 1, 1, 1, 4, 2, 2, 0, 3, 1, 4, 4, 1, 1, 1, 3, 0, 2, 2, 2, 3, 1, 1, 1, 2, 0],
+  parents := [0, 5, 6, 7, 7, 0, 3, 5, 5, 1, 6, 7, 7, 1, 3, 5, 5, 5, 2, 6, 6, 7, 2, 3, 5, 5, 6, 3, 6, 7, 3, 3, 5, 5, 6, 6, 4, 7, 4, 4, 5, 5, 6, 7, 7, 5, 3, 5, 5, 5, 6, 6, 6, 7, 6, 3, 5, 5, 6, 7, 7, 7, 3, 7],
+  demands := [(0, 6), (1, 6), (2, 5)],
+  weights := [25, 25, 25],
+  dualCuts := [(110, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0050_valid : lpqSparseCertificateCheck lpqK8Cert0050 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0050_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0050 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0050_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0050.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0050 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0050 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0050 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0050 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0050 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0050 lpqK8Cert0050_semantic_valid) s
+
+theorem lpqK8Cert0050_real_primal_bound (x : Fin lpqK8Cert0050.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0050 x) :
+    lpqSparsePrimalObjective lpqK8Cert0050 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0050 lpqK8Cert0050_valid x h
+
+def lpqK8Cert0051 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 161,
+  edges := [(0, 6), (1, 6), (2, 7), (3, 4), (3, 5), (4, 7), (5, 7), (6, 7)],
+  sideColors := [0, 0, 1, 0, 1, 1, 1, 0].map (fun x => x != 0),
+  distances := [0, 2, 3, 4, 3, 3, 1, 2, 2, 0, 3, 4, 3, 3, 1, 2, 3, 3, 0, 3, 2, 2, 2, 1, 4, 4, 3, 0, 1, 1, 3, 2, 3, 3, 2, 1, 0, 2, 2, 1, 3, 3, 2, 1, 2, 0, 2, 1, 1, 1, 2, 3, 2, 2, 0, 1, 2, 2, 1, 2, 1, 1, 1, 0],
+  parents := [0, 6, 7, 4, 7, 7, 0, 6, 6, 1, 7, 4, 7, 7, 1, 6, 6, 6, 2, 4, 7, 7, 7, 2, 6, 6, 7, 3, 3, 3, 7, 4, 6, 6, 7, 4, 4, 3, 7, 4, 6, 6, 7, 5, 3, 5, 7, 5, 6, 6, 7, 4, 7, 7, 6, 6, 6, 6, 7, 4, 7, 7, 7, 7],
+  demands := [(0, 3), (1, 3)],
+  weights := [25, 25],
+  dualCuts := [(94, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0051_valid : lpqSparseCertificateCheck lpqK8Cert0051 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0051_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0051 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0051_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0051.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0051 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0051 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0051 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0051 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0051 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0051 lpqK8Cert0051_semantic_valid) s
+
+theorem lpqK8Cert0051_real_primal_bound (x : Fin lpqK8Cert0051.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0051 x) :
+    lpqSparsePrimalObjective lpqK8Cert0051 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0051 lpqK8Cert0051_valid x h
+
+def lpqK8Cert0052 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 162,
+  edges := [(0, 6), (1, 6), (2, 7), (3, 5), (3, 7), (4, 5), (4, 7), (5, 6), (6, 7)],
+  sideColors := [0, 0, 1, 1, 1, 0, 1, 0].map (fun x => x != 0),
+  distances := [0, 2, 3, 3, 3, 2, 1, 2, 2, 0, 3, 3, 3, 2, 1, 2, 3, 3, 0, 2, 2, 3, 2, 1, 3, 3, 2, 0, 2, 1, 2, 1, 3, 3, 2, 2, 0, 1, 2, 1, 2, 2, 3, 1, 1, 0, 1, 2, 1, 1, 2, 2, 2, 1, 0, 1, 2, 2, 1, 1, 1, 2, 1, 0],
+  parents := [0, 6, 7, 5, 5, 6, 0, 6, 6, 1, 7, 5, 5, 6, 1, 6, 6, 6, 2, 7, 7, 3, 7, 2, 6, 6, 7, 3, 5, 3, 5, 3, 6, 6, 7, 5, 4, 4, 5, 4, 6, 6, 7, 5, 5, 5, 5, 3, 6, 6, 7, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 3, 7, 7],
+  demands := [],
+  weights := [],
+  dualCuts := [],
+  dualUpper := [],
+  recordedValue := ((0 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0052_valid : lpqSparseCertificateCheck lpqK8Cert0052 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0052_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0052 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0052_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0052.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0052 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0052 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0052 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0052 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0052 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0052 lpqK8Cert0052_semantic_valid) s
+
+theorem lpqK8Cert0052_real_primal_bound (x : Fin lpqK8Cert0052.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0052 x) :
+    lpqSparsePrimalObjective lpqK8Cert0052 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0052 lpqK8Cert0052_valid x h
+
+def lpqK8Cert0053 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 164,
+  edges := [(0, 3), (1, 4), (2, 7), (3, 5), (4, 6), (5, 7), (6, 7)],
+  sideColors := [0, 0, 0, 1, 1, 0, 0, 1].map (fun x => x != 0),
+  distances := [0, 6, 4, 1, 5, 2, 4, 3, 6, 0, 4, 5, 1, 4, 2, 3, 4, 4, 0, 3, 3, 2, 2, 1, 1, 5, 3, 0, 4, 1, 3, 2, 5, 1, 3, 4, 0, 3, 1, 2, 2, 4, 2, 1, 3, 0, 2, 1, 4, 2, 2, 3, 1, 2, 0, 1, 3, 3, 1, 2, 2, 1, 1, 0],
+  parents := [0, 4, 7, 0, 6, 3, 7, 5, 3, 1, 7, 5, 1, 7, 4, 6, 3, 4, 2, 5, 6, 7, 7, 2, 3, 4, 7, 3, 6, 3, 7, 5, 3, 4, 7, 5, 4, 7, 4, 6, 3, 4, 7, 5, 6, 5, 7, 5, 3, 4, 7, 5, 6, 7, 6, 6, 3, 4, 7, 5, 6, 7, 7, 7],
+  demands := [(0, 1), (0, 2), (0, 6), (1, 2), (1, 5), (3, 4)],
+  weights := [49, 25, 25, 25, 25, 25],
+  dualCuts := [(2, ((1 : ℚ) / (2 : ℚ))), (41, ((49 : ℚ) / (2 : ℚ))), (107, ((1 : ℚ) / (2 : ℚ))), (127, ((24 : ℚ) / (1 : ℚ)))],
+  dualUpper := [],
+  recordedValue := ((99 : ℚ) / (2 : ℚ))
+}
+theorem lpqK8Cert0053_valid : lpqSparseCertificateCheck lpqK8Cert0053 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0053_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0053 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0053_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0053.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0053 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0053 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0053 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0053 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0053 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0053 lpqK8Cert0053_semantic_valid) s
+
+theorem lpqK8Cert0053_real_primal_bound (x : Fin lpqK8Cert0053.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0053 x) :
+    lpqSparsePrimalObjective lpqK8Cert0053 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0053 lpqK8Cert0053_valid x h
+
+def lpqK8Cert0054 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 165,
+  edges := [(0, 2), (1, 7), (2, 4), (3, 5), (3, 6), (4, 7), (5, 7), (6, 7)],
+  sideColors := [0, 0, 1, 1, 0, 0, 0, 1].map (fun x => x != 0),
+  distances := [0, 4, 1, 5, 2, 4, 4, 3, 4, 0, 3, 3, 2, 2, 2, 1, 1, 3, 0, 4, 1, 3, 3, 2, 5, 3, 4, 0, 3, 1, 1, 2, 2, 2, 1, 3, 0, 2, 2, 1, 4, 2, 3, 1, 2, 0, 2, 1, 4, 2, 3, 1, 2, 2, 0, 1, 3, 1, 2, 2, 1, 1, 1, 0],
+  parents := [0, 7, 0, 5, 2, 7, 7, 4, 2, 1, 4, 5, 7, 7, 7, 1, 2, 7, 2, 5, 2, 7, 7, 4, 2, 7, 4, 3, 7, 3, 3, 5, 2, 7, 4, 5, 4, 7, 7, 4, 2, 7, 4, 5, 7, 5, 3, 5, 2, 7, 4, 6, 7, 3, 6, 6, 2, 7, 4, 5, 7, 7, 7, 7],
+  demands := [(0, 1), (0, 5), (0, 6), (2, 3)],
+  weights := [25, 25, 25, 25],
+  dualCuts := [(117, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0054_valid : lpqSparseCertificateCheck lpqK8Cert0054 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0054_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0054 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0054_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0054.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0054 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0054 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0054 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0054 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0054 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0054 lpqK8Cert0054_semantic_valid) s
+
+theorem lpqK8Cert0054_real_primal_bound (x : Fin lpqK8Cert0054.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0054 x) :
+    lpqSparsePrimalObjective lpqK8Cert0054 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0054 lpqK8Cert0054_valid x h
+
+def lpqK8Cert0055 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 166,
+  edges := [(0, 7), (1, 3), (1, 4), (2, 5), (2, 6), (3, 7), (4, 7), (5, 7), (6, 7)],
+  sideColors := [0, 1, 1, 0, 0, 0, 0, 1].map (fun x => x != 0),
+  distances := [0, 3, 3, 2, 2, 2, 2, 1, 3, 0, 4, 1, 1, 3, 3, 2, 3, 4, 0, 3, 3, 1, 1, 2, 2, 1, 3, 0, 2, 2, 2, 1, 2, 1, 3, 2, 0, 2, 2, 1, 2, 3, 1, 2, 2, 0, 2, 1, 2, 3, 1, 2, 2, 2, 0, 1, 1, 2, 2, 1, 1, 1, 1, 0],
+  parents := [0, 3, 5, 7, 7, 7, 7, 0, 7, 1, 5, 1, 1, 7, 7, 3, 7, 3, 2, 7, 7, 2, 2, 5, 7, 3, 5, 3, 1, 7, 7, 3, 7, 4, 5, 1, 4, 7, 7, 4, 7, 3, 5, 7, 7, 5, 2, 5, 7, 3, 6, 7, 7, 2, 6, 6, 7, 3, 5, 7, 7, 7, 7, 7],
+  demands := [(1, 2)],
+  weights := [25],
+  dualCuts := [],
+  dualUpper := [(0, ((25 : ℚ) / (1 : ℚ)))],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0055_valid : lpqSparseCertificateCheck lpqK8Cert0055 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0055_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0055 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0055_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0055.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0055 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0055 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0055 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0055 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0055 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0055 lpqK8Cert0055_semantic_valid) s
+
+theorem lpqK8Cert0055_real_primal_bound (x : Fin lpqK8Cert0055.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0055 x) :
+    lpqSparsePrimalObjective lpqK8Cert0055 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0055 lpqK8Cert0055_valid x h
+
+def lpqK8Cert0056 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 169,
+  edges := [(0, 6), (1, 7), (2, 3), (2, 4), (3, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 0, 1, 0, 0, 0, 1, 1].map (fun x => x != 0),
+  distances := [0, 4, 3, 2, 4, 2, 1, 3, 4, 0, 3, 4, 2, 2, 3, 1, 3, 3, 0, 1, 1, 3, 2, 2, 2, 4, 1, 0, 2, 2, 1, 3, 4, 2, 1, 2, 0, 2, 3, 1, 2, 2, 3, 2, 2, 0, 1, 1, 1, 3, 2, 1, 3, 1, 0, 2, 3, 1, 2, 3, 1, 1, 2, 0],
+  parents := [0, 7, 3, 6, 2, 6, 0, 5, 6, 1, 4, 2, 7, 7, 5, 1, 6, 7, 2, 2, 2, 6, 3, 4, 6, 7, 3, 3, 2, 6, 3, 4, 6, 7, 4, 2, 4, 7, 3, 4, 6, 7, 3, 6, 7, 5, 5, 5, 6, 7, 3, 6, 2, 6, 6, 5, 6, 7, 4, 2, 7, 7, 5, 7],
+  demands := [(0, 1), (0, 4), (1, 3)],
+  weights := [25, 25, 25],
+  dualCuts := [(127, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [(2, ((25 : ℚ) / (1 : ℚ)))],
+  recordedValue := ((50 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0056_valid : lpqSparseCertificateCheck lpqK8Cert0056 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0056_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0056 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0056_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0056.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0056 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0056 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0056 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0056 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0056 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0056 lpqK8Cert0056_semantic_valid) s
+
+theorem lpqK8Cert0056_real_primal_bound (x : Fin lpqK8Cert0056.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0056 x) :
+    lpqSparsePrimalObjective lpqK8Cert0056 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0056 lpqK8Cert0056_valid x h
+
+def lpqK8Cert0057 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 170,
+  edges := [(0, 5), (1, 7), (2, 3), (2, 6), (3, 7), (4, 5), (4, 7), (5, 6), (6, 7)],
+  sideColors := [0, 0, 1, 0, 0, 1, 0, 1].map (fun x => x != 0),
+  distances := [0, 4, 3, 4, 2, 1, 2, 3, 4, 0, 3, 2, 2, 3, 2, 1, 3, 3, 0, 1, 3, 2, 1, 2, 4, 2, 1, 0, 2, 3, 2, 1, 2, 2, 3, 2, 0, 1, 2, 1, 1, 3, 2, 3, 1, 0, 1, 2, 2, 2, 1, 2, 2, 1, 0, 1, 3, 1, 2, 1, 1, 2, 1, 0],
+  parents := [0, 7, 6, 7, 5, 0, 5, 4, 5, 1, 3, 7, 7, 4, 7, 1, 5, 7, 2, 2, 7, 6, 2, 3, 5, 7, 3, 3, 7, 6, 2, 3, 5, 7, 6, 7, 4, 4, 5, 4, 5, 7, 6, 7, 5, 5, 5, 4, 5, 7, 6, 2, 5, 6, 6, 6, 5, 7, 3, 7, 7, 4, 7, 7],
+  demands := [(0, 1), (0, 3)],
+  weights := [25, 25],
+  dualCuts := [(127, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0057_valid : lpqSparseCertificateCheck lpqK8Cert0057 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0057_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0057 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0057_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0057.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0057 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0057 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0057 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0057 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0057 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0057 lpqK8Cert0057_semantic_valid) s
+
+theorem lpqK8Cert0057_real_primal_bound (x : Fin lpqK8Cert0057.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0057 x) :
+    lpqSparsePrimalObjective lpqK8Cert0057 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0057 lpqK8Cert0057_valid x h
+
+def lpqK8Cert0058 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 172,
+  edges := [(0, 2), (1, 7), (2, 6), (3, 5), (3, 7), (4, 5), (4, 7), (5, 6), (6, 7)],
+  sideColors := [0, 0, 1, 0, 0, 1, 0, 1].map (fun x => x != 0),
+  distances := [0, 4, 1, 4, 4, 3, 2, 3, 4, 0, 3, 2, 2, 3, 2, 1, 1, 3, 0, 3, 3, 2, 1, 2, 4, 2, 3, 0, 2, 1, 2, 1, 4, 2, 3, 2, 0, 1, 2, 1, 3, 3, 2, 1, 1, 0, 1, 2, 2, 2, 1, 2, 2, 1, 0, 1, 3, 1, 2, 1, 1, 2, 1, 0],
+  parents := [0, 7, 0, 5, 5, 6, 2, 6, 2, 1, 6, 7, 7, 3, 7, 1, 2, 7, 2, 5, 5, 6, 2, 6, 2, 7, 6, 3, 5, 3, 5, 3, 2, 7, 6, 5, 4, 4, 5, 4, 2, 7, 6, 5, 5, 5, 5, 3, 2, 7, 6, 5, 5, 6, 6, 6, 2, 7, 6, 7, 7, 3, 7, 7],
+  demands := [(0, 1), (0, 3), (0, 4)],
+  weights := [25, 25, 25],
+  dualCuts := [(127, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0058_valid : lpqSparseCertificateCheck lpqK8Cert0058 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0058_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0058 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0058_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0058.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0058 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0058 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0058 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0058 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0058 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0058 lpqK8Cert0058_semantic_valid) s
+
+theorem lpqK8Cert0058_real_primal_bound (x : Fin lpqK8Cert0058.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0058 x) :
+    lpqSparsePrimalObjective lpqK8Cert0058 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0058 lpqK8Cert0058_valid x h
+
+def lpqK8Cert0059 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 173,
+  edges := [(0, 7), (1, 2), (1, 3), (2, 6), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 1, 0, 0, 0, 0, 1, 1].map (fun x => x != 0),
+  distances := [0, 3, 4, 2, 2, 2, 3, 1, 3, 0, 1, 1, 3, 3, 2, 2, 4, 1, 0, 2, 2, 2, 1, 3, 2, 1, 2, 0, 2, 2, 3, 1, 2, 3, 2, 2, 0, 2, 1, 1, 2, 3, 2, 2, 2, 0, 1, 1, 3, 2, 1, 3, 1, 1, 0, 2, 1, 2, 3, 1, 1, 1, 2, 0],
+  parents := [0, 3, 1, 7, 7, 7, 4, 0, 7, 1, 1, 1, 6, 6, 2, 3, 7, 2, 2, 1, 6, 6, 2, 3, 7, 3, 1, 3, 7, 7, 2, 3, 7, 2, 6, 7, 4, 6, 4, 4, 7, 2, 6, 7, 6, 5, 5, 5, 7, 2, 6, 1, 6, 6, 6, 4, 7, 3, 1, 7, 7, 7, 4, 7],
+  demands := [(0, 2)],
+  weights := [25],
+  dualCuts := [],
+  dualUpper := [(0, ((25 : ℚ) / (1 : ℚ)))],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0059_valid : lpqSparseCertificateCheck lpqK8Cert0059 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0059_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0059 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0059_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0059.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0059 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0059 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0059 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0059 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0059 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0059 lpqK8Cert0059_semantic_valid) s
+
+theorem lpqK8Cert0059_real_primal_bound (x : Fin lpqK8Cert0059.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0059 x) :
+    lpqSparsePrimalObjective lpqK8Cert0059 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0059 lpqK8Cert0059_valid x h
+
+def lpqK8Cert0060 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 174,
+  edges := [(0, 7), (1, 2), (1, 6), (2, 7), (3, 5), (3, 7), (4, 5), (4, 7), (5, 6), (6, 7)],
+  sideColors := [0, 1, 0, 0, 0, 1, 0, 1].map (fun x => x != 0),
+  distances := [0, 3, 2, 2, 2, 3, 2, 1, 3, 0, 1, 3, 3, 2, 1, 2, 2, 1, 0, 2, 2, 3, 2, 1, 2, 3, 2, 0, 2, 1, 2, 1, 2, 3, 2, 2, 0, 1, 2, 1, 3, 2, 3, 1, 1, 0, 1, 2, 2, 1, 2, 2, 2, 1, 0, 1, 1, 2, 1, 1, 1, 2, 1, 0],
+  parents := [0, 2, 7, 7, 7, 3, 7, 0, 7, 1, 1, 7, 7, 6, 1, 2, 7, 2, 2, 7, 7, 6, 1, 2, 7, 6, 7, 3, 5, 3, 5, 3, 7, 6, 7, 5, 4, 4, 5, 4, 7, 6, 7, 5, 5, 5, 5, 3, 7, 6, 1, 5, 5, 6, 6, 6, 7, 2, 7, 7, 7, 3, 7, 7],
+  demands := [],
+  weights := [],
+  dualCuts := [],
+  dualUpper := [],
+  recordedValue := ((0 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0060_valid : lpqSparseCertificateCheck lpqK8Cert0060 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0060_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0060 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0060_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0060.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0060 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0060 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0060 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0060 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0060 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0060 lpqK8Cert0060_semantic_valid) s
+
+theorem lpqK8Cert0060_real_primal_bound (x : Fin lpqK8Cert0060.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0060 x) :
+    lpqSparsePrimalObjective lpqK8Cert0060 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0060 lpqK8Cert0060_valid x h
+
+def lpqK8Cert0061 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 175,
+  edges := [(0, 3), (1, 5), (2, 6), (3, 7), (4, 5), (4, 6), (5, 7), (6, 7)],
+  sideColors := [0, 0, 0, 1, 0, 1, 1, 0].map (fun x => x != 0),
+  distances := [0, 4, 4, 1, 4, 3, 3, 2, 4, 0, 4, 3, 2, 1, 3, 2, 4, 4, 0, 3, 2, 3, 1, 2, 1, 3, 3, 0, 3, 2, 2, 1, 4, 2, 2, 3, 0, 1, 1, 2, 3, 1, 3, 2, 1, 0, 2, 1, 3, 3, 1, 2, 1, 2, 0, 1, 2, 2, 2, 1, 2, 1, 1, 0],
+  parents := [0, 5, 6, 0, 5, 7, 7, 3, 3, 1, 6, 7, 5, 1, 4, 5, 3, 5, 2, 7, 6, 4, 2, 6, 3, 5, 6, 3, 5, 7, 7, 3, 3, 5, 6, 7, 4, 4, 4, 5, 3, 5, 6, 7, 5, 5, 4, 5, 3, 5, 6, 7, 6, 4, 6, 6, 3, 5, 6, 7, 5, 7, 7, 7],
+  demands := [(0, 1), (0, 2), (0, 4), (1, 2)],
+  weights := [25, 25, 25, 25],
+  dualCuts := [(123, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [(3, ((25 : ℚ) / (1 : ℚ)))],
+  recordedValue := ((50 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0061_valid : lpqSparseCertificateCheck lpqK8Cert0061 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0061_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0061 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0061_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0061.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0061 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0061 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0061 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0061 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0061 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0061 lpqK8Cert0061_semantic_valid) s
+
+theorem lpqK8Cert0061_real_primal_bound (x : Fin lpqK8Cert0061.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0061 x) :
+    lpqSparsePrimalObjective lpqK8Cert0061 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0061 lpqK8Cert0061_valid x h
+
+def lpqK8Cert0062 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 176,
+  edges := [(0, 2), (1, 6), (2, 3), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 0, 1, 0, 0, 0, 1, 1].map (fun x => x != 0),
+  distances := [0, 6, 1, 2, 4, 4, 5, 3, 6, 0, 5, 4, 2, 2, 1, 3, 1, 5, 0, 1, 3, 3, 4, 2, 2, 4, 1, 0, 2, 2, 3, 1, 4, 2, 3, 2, 0, 2, 1, 1, 4, 2, 3, 2, 2, 0, 1, 1, 5, 1, 4, 3, 1, 1, 0, 2, 3, 3, 2, 1, 1, 1, 2, 0],
+  parents := [0, 6, 0, 2, 7, 7, 4, 3, 2, 1, 3, 7, 6, 6, 1, 4, 2, 6, 2, 2, 7, 7, 4, 3, 2, 6, 3, 3, 7, 7, 4, 3, 2, 6, 3, 7, 4, 6, 4, 4, 2, 6, 3, 7, 6, 5, 5, 5, 2, 6, 3, 7, 6, 6, 6, 4, 2, 6, 3, 7, 7, 7, 4, 7],
+  demands := [(0, 1), (0, 4), (0, 5), (1, 3), (2, 6)],
+  weights := [49, 25, 25, 25, 25],
+  dualCuts := [(121, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [(0, ((24 : ℚ) / (1 : ℚ)))],
+  recordedValue := ((49 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0062_valid : lpqSparseCertificateCheck lpqK8Cert0062 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0062_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0062 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0062_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0062.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0062 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0062 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0062 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0062 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0062 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0062 lpqK8Cert0062_semantic_valid) s
+
+theorem lpqK8Cert0062_real_primal_bound (x : Fin lpqK8Cert0062.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0062 x) :
+    lpqSparsePrimalObjective lpqK8Cert0062 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0062 lpqK8Cert0062_valid x h
+
+def lpqK8Cert0063 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 180,
+  edges := [(0, 6), (1, 7), (2, 4), (2, 5), (3, 6), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 0, 1, 0, 0, 0, 1, 1].map (fun x => x != 0),
+  distances := [0, 4, 3, 2, 2, 2, 1, 3, 4, 0, 3, 2, 2, 2, 3, 1, 3, 3, 0, 3, 1, 1, 2, 2, 2, 2, 3, 0, 2, 2, 1, 1, 2, 2, 1, 2, 0, 2, 1, 1, 2, 2, 1, 2, 2, 0, 1, 1, 1, 3, 2, 1, 1, 1, 0, 2, 3, 1, 2, 1, 1, 1, 2, 0],
+  parents := [0, 7, 4, 6, 6, 6, 0, 3, 6, 1, 4, 7, 7, 7, 3, 1, 6, 7, 2, 6, 2, 2, 4, 4, 6, 7, 4, 3, 6, 6, 3, 3, 6, 7, 4, 6, 4, 2, 4, 4, 6, 7, 5, 6, 2, 5, 5, 5, 6, 7, 4, 6, 6, 6, 6, 3, 6, 7, 4, 7, 7, 7, 3, 7],
+  demands := [(0, 1)],
+  weights := [25],
+  dualCuts := [],
+  dualUpper := [(0, ((25 : ℚ) / (1 : ℚ)))],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0063_valid : lpqSparseCertificateCheck lpqK8Cert0063 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0063_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0063 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0063_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0063.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0063 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0063 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0063 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0063 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0063 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0063 lpqK8Cert0063_semantic_valid) s
+
+theorem lpqK8Cert0063_real_primal_bound (x : Fin lpqK8Cert0063.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0063 x) :
+    lpqSparsePrimalObjective lpqK8Cert0063 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0063 lpqK8Cert0063_valid x h
+
+def lpqK8Cert0064 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 181,
+  edges := [(0, 7), (1, 4), (1, 5), (2, 6), (2, 7), (3, 6), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 1, 0, 0, 0, 0, 1, 1].map (fun x => x != 0),
+  distances := [0, 3, 2, 2, 2, 2, 3, 1, 3, 0, 3, 3, 1, 1, 2, 2, 2, 3, 0, 2, 2, 2, 1, 1, 2, 3, 2, 0, 2, 2, 1, 1, 2, 1, 2, 2, 0, 2, 1, 1, 2, 1, 2, 2, 2, 0, 1, 1, 3, 2, 1, 1, 1, 1, 0, 2, 1, 2, 1, 1, 1, 1, 2, 0],
+  parents := [0, 4, 7, 7, 7, 7, 2, 0, 7, 1, 6, 6, 1, 1, 4, 4, 7, 4, 2, 6, 6, 6, 2, 2, 7, 4, 6, 3, 6, 6, 3, 3, 7, 4, 6, 6, 4, 1, 4, 4, 7, 5, 6, 6, 1, 5, 5, 5, 7, 4, 6, 6, 6, 6, 6, 2, 7, 4, 7, 7, 7, 7, 2, 7],
+  demands := [],
+  weights := [],
+  dualCuts := [],
+  dualUpper := [],
+  recordedValue := ((0 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0064_valid : lpqSparseCertificateCheck lpqK8Cert0064 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0064_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0064 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0064_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0064.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0064 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0064 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0064 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0064 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0064 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0064 lpqK8Cert0064_semantic_valid) s
+
+theorem lpqK8Cert0064_real_primal_bound (x : Fin lpqK8Cert0064.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0064 x) :
+    lpqSparsePrimalObjective lpqK8Cert0064 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0064 lpqK8Cert0064_valid x h
+
+def lpqK8Cert0065 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 182,
+  edges := [(0, 6), (1, 2), (1, 5), (2, 7), (3, 6), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 1, 0, 0, 0, 0, 1, 1].map (fun x => x != 0),
+  distances := [0, 3, 4, 2, 2, 2, 1, 3, 3, 0, 1, 3, 3, 1, 2, 2, 4, 1, 0, 2, 2, 2, 3, 1, 2, 3, 2, 0, 2, 2, 1, 1, 2, 3, 2, 2, 0, 2, 1, 1, 2, 1, 2, 2, 2, 0, 1, 1, 1, 2, 3, 1, 1, 1, 0, 2, 3, 2, 1, 1, 1, 1, 2, 0],
+  parents := [0, 5, 7, 6, 6, 6, 0, 3, 6, 1, 1, 7, 7, 1, 5, 2, 6, 2, 2, 7, 7, 1, 5, 2, 6, 5, 7, 3, 6, 6, 3, 3, 6, 5, 7, 6, 4, 6, 4, 4, 6, 5, 1, 6, 6, 5, 5, 5, 6, 5, 7, 6, 6, 6, 6, 3, 6, 2, 7, 7, 7, 7, 3, 7],
+  demands := [(0, 2)],
+  weights := [25],
+  dualCuts := [],
+  dualUpper := [(0, ((25 : ℚ) / (1 : ℚ)))],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0065_valid : lpqSparseCertificateCheck lpqK8Cert0065 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0065_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0065 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0065_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0065.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0065 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0065 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0065 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0065 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0065 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0065 lpqK8Cert0065_semantic_valid) s
+
+theorem lpqK8Cert0065_real_primal_bound (x : Fin lpqK8Cert0065.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0065 x) :
+    lpqSparsePrimalObjective lpqK8Cert0065 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0065 lpqK8Cert0065_valid x h
+
+def lpqK8Cert0066 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 183,
+  edges := [(0, 6), (1, 2), (1, 3), (2, 7), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 1, 0, 0, 0, 0, 1, 1].map (fun x => x != 0),
+  distances := [0, 5, 4, 4, 2, 2, 1, 3, 5, 0, 1, 1, 3, 3, 4, 2, 4, 1, 0, 2, 2, 2, 3, 1, 4, 1, 2, 0, 2, 2, 3, 1, 2, 3, 2, 2, 0, 2, 1, 1, 2, 3, 2, 2, 2, 0, 1, 1, 1, 4, 3, 3, 1, 1, 0, 2, 3, 2, 1, 1, 1, 1, 2, 0],
+  parents := [0, 2, 7, 7, 6, 6, 0, 4, 6, 1, 1, 1, 7, 7, 4, 2, 6, 2, 2, 1, 7, 7, 4, 2, 6, 3, 1, 3, 7, 7, 4, 3, 6, 2, 7, 7, 4, 6, 4, 4, 6, 2, 7, 7, 6, 5, 5, 5, 6, 2, 7, 7, 6, 6, 6, 4, 6, 2, 7, 7, 7, 7, 4, 7],
+  demands := [(0, 2), (0, 3), (1, 6)],
+  weights := [25, 25, 25],
+  dualCuts := [(127, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [(2, ((25 : ℚ) / (1 : ℚ)))],
+  recordedValue := ((50 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0066_valid : lpqSparseCertificateCheck lpqK8Cert0066 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0066_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0066 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0066_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0066.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0066 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0066 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0066 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0066 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0066 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0066 lpqK8Cert0066_semantic_valid) s
+
+theorem lpqK8Cert0066_real_primal_bound (x : Fin lpqK8Cert0066.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0066 x) :
+    lpqSparsePrimalObjective lpqK8Cert0066 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0066 lpqK8Cert0066_valid x h
+
+def lpqK8Cert0067 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 188,
+  edges := [(0, 1), (1, 2), (2, 7), (3, 6), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 1, 0, 0, 0, 0, 1, 1].map (fun x => x != 0),
+  distances := [0, 1, 2, 4, 4, 4, 5, 3, 1, 0, 1, 3, 3, 3, 4, 2, 2, 1, 0, 2, 2, 2, 3, 1, 4, 3, 2, 0, 2, 2, 1, 1, 4, 3, 2, 2, 0, 2, 1, 1, 4, 3, 2, 2, 2, 0, 1, 1, 5, 4, 3, 1, 1, 1, 0, 2, 3, 2, 1, 1, 1, 1, 2, 0],
+  parents := [0, 0, 1, 7, 7, 7, 3, 2, 1, 1, 1, 7, 7, 7, 3, 2, 1, 2, 2, 7, 7, 7, 3, 2, 1, 2, 7, 3, 6, 6, 3, 3, 1, 2, 7, 6, 4, 6, 4, 4, 1, 2, 7, 6, 6, 5, 5, 5, 1, 2, 7, 6, 6, 6, 6, 3, 1, 2, 7, 7, 7, 7, 3, 7],
+  demands := [(0, 3), (0, 4), (0, 5), (1, 6)],
+  weights := [25, 25, 25, 25],
+  dualCuts := [(124, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0067_valid : lpqSparseCertificateCheck lpqK8Cert0067 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0067_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0067 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0067_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0067.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0067 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0067 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0067 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0067 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0067 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0067 lpqK8Cert0067_semantic_valid) s
+
+theorem lpqK8Cert0067_real_primal_bound (x : Fin lpqK8Cert0067.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0067 x) :
+    lpqSparsePrimalObjective lpqK8Cert0067 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0067 lpqK8Cert0067_valid x h
+
+def lpqK8Cert0068 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 189,
+  edges := [(0, 1), (0, 2), (1, 7), (2, 7), (3, 6), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 1, 1, 1, 1, 1, 0, 0].map (fun x => x != 0),
+  distances := [0, 1, 1, 3, 3, 3, 4, 2, 1, 0, 2, 2, 2, 2, 3, 1, 1, 2, 0, 2, 2, 2, 3, 1, 3, 2, 2, 0, 2, 2, 1, 1, 3, 2, 2, 2, 0, 2, 1, 1, 3, 2, 2, 2, 2, 0, 1, 1, 4, 3, 3, 1, 1, 1, 0, 2, 2, 1, 1, 1, 1, 1, 2, 0],
+  parents := [0, 0, 0, 7, 7, 7, 3, 1, 1, 1, 0, 7, 7, 7, 3, 1, 2, 0, 2, 7, 7, 7, 3, 2, 1, 7, 7, 3, 6, 6, 3, 3, 1, 7, 7, 6, 4, 6, 4, 4, 1, 7, 7, 6, 6, 5, 5, 5, 1, 7, 7, 6, 6, 6, 6, 3, 1, 7, 7, 7, 7, 7, 3, 7],
+  demands := [(0, 6)],
+  weights := [25],
+  dualCuts := [],
+  dualUpper := [(0, ((25 : ℚ) / (1 : ℚ)))],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0068_valid : lpqSparseCertificateCheck lpqK8Cert0068 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0068_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0068 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0068_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0068.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0068 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0068 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0068 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0068 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0068 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0068 lpqK8Cert0068_semantic_valid) s
+
+theorem lpqK8Cert0068_real_primal_bound (x : Fin lpqK8Cert0068.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0068 x) :
+    lpqSparsePrimalObjective lpqK8Cert0068 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0068 lpqK8Cert0068_valid x h
+
+def lpqK8Cert0069 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 190,
+  edges := [(0, 5), (1, 5), (2, 6), (2, 7), (3, 6), (3, 7), (4, 6), (4, 7), (5, 7)],
+  sideColors := [0, 0, 1, 1, 1, 1, 0, 0].map (fun x => x != 0),
+  distances := [0, 2, 3, 3, 3, 1, 4, 2, 2, 0, 3, 3, 3, 1, 4, 2, 3, 3, 0, 2, 2, 2, 1, 1, 3, 3, 2, 0, 2, 2, 1, 1, 3, 3, 2, 2, 0, 2, 1, 1, 1, 1, 2, 2, 2, 0, 3, 1, 4, 4, 1, 1, 1, 3, 0, 2, 2, 2, 1, 1, 1, 1, 2, 0],
+  parents := [0, 5, 7, 7, 7, 0, 2, 5, 5, 1, 7, 7, 7, 1, 2, 5, 5, 5, 2, 6, 6, 7, 2, 2, 5, 5, 6, 3, 6, 7, 3, 3, 5, 5, 6, 6, 4, 7, 4, 4, 5, 5, 7, 7, 7, 5, 2, 5, 5, 5, 6, 6, 6, 7, 6, 2, 5, 5, 7, 7, 7, 7, 2, 7],
+  demands := [(0, 6), (1, 6)],
+  weights := [25, 25],
+  dualCuts := [(110, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0069_valid : lpqSparseCertificateCheck lpqK8Cert0069 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0069_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0069 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0069_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0069.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0069 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0069 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0069 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0069 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0069 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0069 lpqK8Cert0069_semantic_valid) s
+
+theorem lpqK8Cert0069_real_primal_bound (x : Fin lpqK8Cert0069.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0069 x) :
+    lpqSparsePrimalObjective lpqK8Cert0069 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0069 lpqK8Cert0069_valid x h
+
+def lpqK8Cert0070 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 191,
+  edges := [(0, 1), (1, 5), (2, 6), (2, 7), (3, 6), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 1, 0, 0, 0, 0, 1, 1].map (fun x => x != 0),
+  distances := [0, 1, 4, 4, 4, 2, 3, 3, 1, 0, 3, 3, 3, 1, 2, 2, 4, 3, 0, 2, 2, 2, 1, 1, 4, 3, 2, 0, 2, 2, 1, 1, 4, 3, 2, 2, 0, 2, 1, 1, 2, 1, 2, 2, 2, 0, 1, 1, 3, 2, 1, 1, 1, 1, 0, 2, 3, 2, 1, 1, 1, 1, 2, 0],
+  parents := [0, 0, 6, 6, 6, 1, 5, 5, 1, 1, 6, 6, 6, 1, 5, 5, 1, 5, 2, 6, 6, 6, 2, 2, 1, 5, 6, 3, 6, 6, 3, 3, 1, 5, 6, 6, 4, 6, 4, 4, 1, 5, 6, 6, 6, 5, 5, 5, 1, 5, 6, 6, 6, 6, 6, 2, 1, 5, 7, 7, 7, 7, 2, 7],
+  demands := [(0, 2), (0, 3), (0, 4)],
+  weights := [25, 25, 25],
+  dualCuts := [(127, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0070_valid : lpqSparseCertificateCheck lpqK8Cert0070 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0070_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0070 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0070_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0070.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0070 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0070 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0070 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0070 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0070 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0070 lpqK8Cert0070_semantic_valid) s
+
+theorem lpqK8Cert0070_real_primal_bound (x : Fin lpqK8Cert0070.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0070 x) :
+    lpqSparsePrimalObjective lpqK8Cert0070 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0070 lpqK8Cert0070_valid x h
+
+def lpqK8Cert0071 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 192,
+  edges := [(0, 1), (0, 2), (1, 6), (2, 7), (3, 6), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 1, 1, 1, 1, 1, 0, 0].map (fun x => x != 0),
+  distances := [0, 1, 1, 3, 3, 3, 2, 2, 1, 0, 2, 2, 2, 2, 1, 3, 1, 2, 0, 2, 2, 2, 3, 1, 3, 2, 2, 0, 2, 2, 1, 1, 3, 2, 2, 2, 0, 2, 1, 1, 3, 2, 2, 2, 2, 0, 1, 1, 2, 1, 3, 1, 1, 1, 0, 2, 2, 3, 1, 1, 1, 1, 2, 0],
+  parents := [0, 0, 0, 6, 6, 6, 1, 2, 1, 1, 0, 6, 6, 6, 1, 2, 2, 0, 2, 7, 7, 7, 1, 2, 1, 6, 7, 3, 6, 6, 3, 3, 1, 6, 7, 6, 4, 6, 4, 4, 1, 6, 7, 6, 6, 5, 5, 5, 1, 6, 0, 6, 6, 6, 6, 3, 2, 0, 7, 7, 7, 7, 3, 7],
+  demands := [],
+  weights := [],
+  dualCuts := [],
+  dualUpper := [],
+  recordedValue := ((0 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0071_valid : lpqSparseCertificateCheck lpqK8Cert0071 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0071_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0071 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0071_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0071.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0071 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0071 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0071 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0071 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0071 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0071 lpqK8Cert0071_semantic_valid) s
+
+theorem lpqK8Cert0071_real_primal_bound (x : Fin lpqK8Cert0071.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0071 x) :
+    lpqSparsePrimalObjective lpqK8Cert0071 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0071 lpqK8Cert0071_valid x h
+
+def lpqK8Cert0072 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 193,
+  edges := [(0, 1), (0, 5), (1, 7), (2, 6), (2, 7), (3, 6), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 1, 1, 1, 1, 1, 0, 0].map (fun x => x != 0),
+  distances := [0, 1, 3, 3, 3, 1, 2, 2, 1, 0, 2, 2, 2, 2, 3, 1, 3, 2, 0, 2, 2, 2, 1, 1, 3, 2, 2, 0, 2, 2, 1, 1, 3, 2, 2, 2, 0, 2, 1, 1, 1, 2, 2, 2, 2, 0, 1, 1, 2, 3, 1, 1, 1, 1, 0, 2, 2, 1, 1, 1, 1, 1, 2, 0],
+  parents := [0, 0, 7, 7, 7, 0, 5, 1, 1, 1, 7, 7, 7, 0, 5, 1, 5, 7, 2, 6, 6, 6, 2, 2, 5, 7, 6, 3, 6, 6, 3, 3, 5, 7, 6, 6, 4, 6, 4, 4, 5, 0, 6, 6, 6, 5, 5, 5, 5, 7, 6, 6, 6, 6, 6, 2, 1, 7, 7, 7, 7, 7, 2, 7],
+  demands := [],
+  weights := [],
+  dualCuts := [],
+  dualUpper := [],
+  recordedValue := ((0 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0072_valid : lpqSparseCertificateCheck lpqK8Cert0072 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0072_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0072 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0072_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0072.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0072 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0072 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0072 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0072 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0072 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0072 lpqK8Cert0072_semantic_valid) s
+
+theorem lpqK8Cert0072_real_primal_bound (x : Fin lpqK8Cert0072.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0072 x) :
+    lpqSparsePrimalObjective lpqK8Cert0072 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0072 lpqK8Cert0072_valid x h
+
+def lpqK8Cert0073 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 195,
+  edges := [(0, 4), (0, 5), (1, 6), (1, 7), (2, 6), (2, 7), (3, 6), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 1, 1, 1, 1, 1, 0, 0].map (fun x => x != 0),
+  distances := [0, 3, 3, 3, 1, 1, 2, 2, 3, 0, 2, 2, 2, 2, 1, 1, 3, 2, 0, 2, 2, 2, 1, 1, 3, 2, 2, 0, 2, 2, 1, 1, 1, 2, 2, 2, 0, 2, 1, 1, 1, 2, 2, 2, 2, 0, 1, 1, 2, 1, 1, 1, 1, 1, 0, 2, 2, 1, 1, 1, 1, 1, 2, 0],
+  parents := [0, 6, 6, 6, 0, 0, 4, 4, 4, 1, 6, 6, 6, 6, 1, 1, 4, 6, 2, 6, 6, 6, 2, 2, 4, 6, 6, 3, 6, 6, 3, 3, 4, 6, 6, 6, 4, 0, 4, 4, 5, 6, 6, 6, 0, 5, 5, 5, 4, 6, 6, 6, 6, 6, 6, 1, 4, 7, 7, 7, 7, 7, 1, 7],
+  demands := [],
+  weights := [],
+  dualCuts := [],
+  dualUpper := [],
+  recordedValue := ((0 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0073_valid : lpqSparseCertificateCheck lpqK8Cert0073 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0073_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0073 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0073_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0073.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0073 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0073 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0073 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0073 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0073 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0073 lpqK8Cert0073_semantic_valid) s
+
+theorem lpqK8Cert0073_real_primal_bound (x : Fin lpqK8Cert0073.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0073 x) :
+    lpqSparsePrimalObjective lpqK8Cert0073 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0073 lpqK8Cert0073_valid x h
+
+def lpqK8Cert0074 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 198,
+  edges := [(0, 5), (1, 5), (2, 6), (2, 7), (3, 6), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 0, 1, 1, 1, 1, 0, 0].map (fun x => x != 0),
+  distances := [0, 2, 3, 3, 3, 1, 2, 2, 2, 0, 3, 3, 3, 1, 2, 2, 3, 3, 0, 2, 2, 2, 1, 1, 3, 3, 2, 0, 2, 2, 1, 1, 3, 3, 2, 2, 0, 2, 1, 1, 1, 1, 2, 2, 2, 0, 1, 1, 2, 2, 1, 1, 1, 1, 0, 2, 2, 2, 1, 1, 1, 1, 2, 0],
+  parents := [0, 5, 6, 6, 6, 0, 5, 5, 5, 1, 6, 6, 6, 1, 5, 5, 5, 5, 2, 6, 6, 6, 2, 2, 5, 5, 6, 3, 6, 6, 3, 3, 5, 5, 6, 6, 4, 6, 4, 4, 5, 5, 6, 6, 6, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 2, 5, 5, 7, 7, 7, 7, 2, 7],
+  demands := [],
+  weights := [],
+  dualCuts := [],
+  dualUpper := [],
+  recordedValue := ((0 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0074_valid : lpqSparseCertificateCheck lpqK8Cert0074 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0074_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0074 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0074_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0074.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0074 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0074 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0074 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0074 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0074 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0074 lpqK8Cert0074_semantic_valid) s
+
+theorem lpqK8Cert0074_real_primal_bound (x : Fin lpqK8Cert0074.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0074 x) :
+    lpqSparsePrimalObjective lpqK8Cert0074 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0074 lpqK8Cert0074_valid x h
+
+def lpqK8Cert0075 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 202,
+  edges := [(0, 7), (1, 7), (2, 3), (2, 4), (3, 5), (3, 6), (4, 5), (4, 6), (5, 7), (6, 7)],
+  sideColors := [0, 0, 0, 1, 1, 0, 0, 1].map (fun x => x != 0),
+  distances := [0, 2, 4, 3, 3, 2, 2, 1, 2, 0, 4, 3, 3, 2, 2, 1, 4, 4, 0, 1, 1, 2, 2, 3, 3, 3, 1, 0, 2, 1, 1, 2, 3, 3, 1, 2, 0, 1, 1, 2, 2, 2, 2, 1, 1, 0, 2, 1, 2, 2, 2, 1, 1, 2, 0, 1, 1, 1, 3, 2, 2, 1, 1, 0],
+  parents := [0, 7, 3, 5, 5, 7, 7, 0, 7, 1, 3, 5, 5, 7, 7, 1, 7, 7, 2, 2, 2, 3, 3, 5, 7, 7, 3, 3, 2, 3, 3, 5, 7, 7, 4, 2, 4, 4, 4, 5, 7, 7, 3, 5, 5, 5, 3, 5, 7, 7, 3, 6, 6, 3, 6, 6, 7, 7, 3, 5, 5, 7, 7, 7],
+  demands := [(0, 2), (1, 2)],
+  weights := [25, 25],
+  dualCuts := [],
+  dualUpper := [(0, ((25 : ℚ) / (1 : ℚ))), (1, ((25 : ℚ) / (1 : ℚ)))],
+  recordedValue := ((50 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0075_valid : lpqSparseCertificateCheck lpqK8Cert0075 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0075_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0075 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0075_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0075.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0075 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0075 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0075 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0075 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0075 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0075 lpqK8Cert0075_semantic_valid) s
+
+theorem lpqK8Cert0075_real_primal_bound (x : Fin lpqK8Cert0075.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0075 x) :
+    lpqSparsePrimalObjective lpqK8Cert0075 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0075 lpqK8Cert0075_valid x h
+
+def lpqK8Cert0076 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 203,
+  edges := [(0, 7), (1, 7), (2, 4), (2, 5), (2, 6), (3, 4), (3, 5), (3, 6), (4, 7), (5, 7), (6, 7)],
+  sideColors := [0, 0, 1, 1, 0, 0, 0, 1].map (fun x => x != 0),
+  distances := [0, 2, 3, 3, 2, 2, 2, 1, 2, 0, 3, 3, 2, 2, 2, 1, 3, 3, 0, 2, 1, 1, 1, 2, 3, 3, 2, 0, 1, 1, 1, 2, 2, 2, 1, 1, 0, 2, 2, 1, 2, 2, 1, 1, 2, 0, 2, 1, 2, 2, 1, 1, 2, 2, 0, 1, 1, 1, 2, 2, 1, 1, 1, 0],
+  parents := [0, 7, 4, 4, 7, 7, 7, 0, 7, 1, 4, 4, 7, 7, 7, 1, 7, 7, 2, 4, 2, 2, 2, 4, 7, 7, 4, 3, 3, 3, 3, 4, 7, 7, 4, 4, 4, 2, 2, 4, 7, 7, 5, 5, 2, 5, 2, 5, 7, 7, 6, 6, 2, 2, 6, 6, 7, 7, 4, 4, 7, 7, 7, 7],
+  demands := [],
+  weights := [],
+  dualCuts := [],
+  dualUpper := [],
+  recordedValue := ((0 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0076_valid : lpqSparseCertificateCheck lpqK8Cert0076 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0076_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0076 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0076_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0076.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0076 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0076 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0076 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0076 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0076 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0076 lpqK8Cert0076_semantic_valid) s
+
+theorem lpqK8Cert0076_real_primal_bound (x : Fin lpqK8Cert0076.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0076 x) :
+    lpqSparsePrimalObjective lpqK8Cert0076 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0076 lpqK8Cert0076_valid x h
+
+def lpqK8Cert0077 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 204,
+  edges := [(0, 4), (1, 4), (2, 5), (2, 6), (3, 5), (3, 6), (4, 7), (5, 7), (6, 7)],
+  sideColors := [0, 0, 0, 0, 1, 1, 1, 0].map (fun x => x != 0),
+  distances := [0, 2, 4, 4, 1, 3, 3, 2, 2, 0, 4, 4, 1, 3, 3, 2, 4, 4, 0, 2, 3, 1, 1, 2, 4, 4, 2, 0, 3, 1, 1, 2, 1, 1, 3, 3, 0, 2, 2, 1, 3, 3, 1, 1, 2, 0, 2, 1, 3, 3, 1, 1, 2, 2, 0, 1, 2, 2, 2, 2, 1, 1, 1, 0],
+  parents := [0, 4, 5, 5, 0, 7, 7, 4, 4, 1, 5, 5, 1, 7, 7, 4, 4, 4, 2, 5, 7, 2, 2, 5, 4, 4, 5, 3, 7, 3, 3, 5, 4, 4, 5, 5, 4, 7, 7, 4, 4, 4, 5, 5, 7, 5, 2, 5, 4, 4, 6, 6, 7, 2, 6, 6, 4, 4, 5, 5, 7, 7, 7, 7],
+  demands := [(0, 2), (0, 3), (1, 2), (1, 3)],
+  weights := [25, 25, 25, 25],
+  dualCuts := [(118, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0077_valid : lpqSparseCertificateCheck lpqK8Cert0077 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0077_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0077 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0077_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0077.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0077 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0077 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0077 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0077 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0077 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0077 lpqK8Cert0077_semantic_valid) s
+
+theorem lpqK8Cert0077_real_primal_bound (x : Fin lpqK8Cert0077.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0077 x) :
+    lpqSparsePrimalObjective lpqK8Cert0077 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0077 lpqK8Cert0077_valid x h
+
+def lpqK8Cert0078 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 206,
+  edges := [(0, 3), (1, 7), (2, 4), (2, 7), (3, 5), (3, 6), (4, 5), (4, 6), (5, 7), (6, 7)],
+  sideColors := [0, 0, 0, 1, 1, 0, 0, 1].map (fun x => x != 0),
+  distances := [0, 4, 4, 1, 3, 2, 2, 3, 4, 0, 2, 3, 3, 2, 2, 1, 4, 2, 0, 3, 1, 2, 2, 1, 1, 3, 3, 0, 2, 1, 1, 2, 3, 3, 1, 2, 0, 1, 1, 2, 2, 2, 2, 1, 1, 0, 2, 1, 2, 2, 2, 1, 1, 2, 0, 1, 3, 1, 1, 2, 2, 1, 1, 0],
+  parents := [0, 7, 4, 0, 5, 3, 3, 5, 3, 1, 7, 5, 2, 7, 7, 1, 3, 7, 2, 5, 2, 4, 4, 2, 3, 7, 4, 3, 5, 3, 3, 5, 3, 7, 4, 5, 4, 4, 4, 2, 3, 7, 4, 5, 5, 5, 3, 5, 3, 7, 4, 6, 6, 3, 6, 6, 3, 7, 7, 5, 2, 7, 7, 7],
+  demands := [(0, 1), (0, 2)],
+  weights := [25, 25],
+  dualCuts := [(127, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0078_valid : lpqSparseCertificateCheck lpqK8Cert0078 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0078_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0078 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0078_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0078.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0078 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0078 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0078 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0078 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0078 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0078 lpqK8Cert0078_semantic_valid) s
+
+theorem lpqK8Cert0078_real_primal_bound (x : Fin lpqK8Cert0078.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0078 x) :
+    lpqSparsePrimalObjective lpqK8Cert0078 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0078 lpqK8Cert0078_valid x h
+
+def lpqK8Cert0079 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 208,
+  edges := [(0, 7), (1, 4), (1, 5), (2, 4), (2, 7), (3, 5), (3, 7), (4, 6), (5, 6), (6, 7)],
+  sideColors := [0, 0, 0, 0, 1, 1, 0, 1].map (fun x => x != 0),
+  distances := [0, 4, 2, 2, 3, 3, 2, 1, 4, 0, 2, 2, 1, 1, 2, 3, 2, 2, 0, 2, 1, 3, 2, 1, 2, 2, 2, 0, 3, 1, 2, 1, 3, 1, 1, 3, 0, 2, 1, 2, 3, 1, 3, 1, 2, 0, 1, 2, 2, 2, 2, 2, 1, 1, 0, 1, 1, 3, 1, 1, 2, 2, 1, 0],
+  parents := [0, 4, 7, 7, 2, 3, 7, 0, 7, 1, 4, 5, 1, 1, 4, 2, 7, 4, 2, 7, 2, 1, 4, 2, 7, 5, 7, 3, 1, 3, 5, 3, 7, 4, 4, 5, 4, 1, 4, 2, 7, 5, 4, 5, 1, 5, 5, 3, 7, 4, 4, 5, 6, 6, 6, 6, 7, 4, 7, 7, 2, 3, 7, 7],
+  demands := [(0, 1)],
+  weights := [25],
+  dualCuts := [],
+  dualUpper := [(0, ((25 : ℚ) / (1 : ℚ)))],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0079_valid : lpqSparseCertificateCheck lpqK8Cert0079 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0079_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0079 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0079_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0079.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0079 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0079 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0079 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0079 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0079 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0079 lpqK8Cert0079_semantic_valid) s
+
+theorem lpqK8Cert0079_real_primal_bound (x : Fin lpqK8Cert0079.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0079 x) :
+    lpqSparsePrimalObjective lpqK8Cert0079 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0079 lpqK8Cert0079_valid x h
+
+def lpqK8Cert0080 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 209,
+  edges := [(0, 7), (1, 3), (1, 7), (2, 4), (2, 7), (3, 5), (3, 6), (4, 5), (4, 6), (5, 7), (6, 7)],
+  sideColors := [0, 0, 0, 1, 1, 0, 0, 1].map (fun x => x != 0),
+  distances := [0, 2, 2, 3, 3, 2, 2, 1, 2, 0, 2, 1, 3, 2, 2, 1, 2, 2, 0, 3, 1, 2, 2, 1, 3, 1, 3, 0, 2, 1, 1, 2, 3, 3, 1, 2, 0, 1, 1, 2, 2, 2, 2, 1, 1, 0, 2, 1, 2, 2, 2, 1, 1, 2, 0, 1, 1, 1, 1, 2, 2, 1, 1, 0],
+  parents := [0, 7, 7, 1, 2, 7, 7, 0, 7, 1, 7, 1, 5, 3, 3, 1, 7, 7, 2, 5, 2, 4, 4, 2, 7, 3, 7, 3, 5, 3, 3, 1, 7, 7, 4, 5, 4, 4, 4, 2, 7, 3, 4, 5, 5, 5, 3, 5, 7, 3, 4, 6, 6, 3, 6, 6, 7, 7, 7, 1, 2, 7, 7, 7],
+  demands := [],
+  weights := [],
+  dualCuts := [],
+  dualUpper := [],
+  recordedValue := ((0 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0080_valid : lpqSparseCertificateCheck lpqK8Cert0080 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0080_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0080 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0080_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0080.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0080 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0080 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0080 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0080 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0080 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0080 lpqK8Cert0080_semantic_valid) s
+
+theorem lpqK8Cert0080_real_primal_bound (x : Fin lpqK8Cert0080.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0080 x) :
+    lpqSparsePrimalObjective lpqK8Cert0080 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0080 lpqK8Cert0080_valid x h
+
+def lpqK8Cert0081 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 210,
+  edges := [(0, 3), (1, 4), (2, 5), (3, 6), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 0, 0, 1, 1, 1, 0, 0].map (fun x => x != 0),
+  distances := [0, 4, 4, 1, 3, 3, 2, 2, 4, 0, 4, 3, 1, 3, 2, 2, 4, 4, 0, 3, 3, 1, 2, 2, 1, 3, 3, 0, 2, 2, 1, 1, 3, 1, 3, 2, 0, 2, 1, 1, 3, 3, 1, 2, 2, 0, 1, 1, 2, 2, 2, 1, 1, 1, 0, 2, 2, 2, 2, 1, 1, 1, 2, 0],
+  parents := [0, 4, 5, 0, 6, 6, 3, 3, 3, 1, 5, 6, 1, 6, 4, 4, 3, 4, 2, 6, 6, 2, 5, 5, 3, 4, 5, 3, 6, 6, 3, 3, 3, 4, 5, 6, 4, 6, 4, 4, 3, 4, 5, 6, 6, 5, 5, 5, 3, 4, 5, 6, 6, 6, 6, 3, 3, 4, 5, 7, 7, 7, 3, 7],
+  demands := [(0, 1), (0, 2), (1, 2)],
+  weights := [25, 25, 25],
+  dualCuts := [(1, ((25 : ℚ) / (2 : ℚ))), (2, ((25 : ℚ) / (2 : ℚ))), (127, ((25 : ℚ) / (2 : ℚ)))],
+  dualUpper := [],
+  recordedValue := ((75 : ℚ) / (2 : ℚ))
+}
+theorem lpqK8Cert0081_valid : lpqSparseCertificateCheck lpqK8Cert0081 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0081_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0081 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0081_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0081.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0081 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0081 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0081 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0081 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0081 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0081 lpqK8Cert0081_semantic_valid) s
+
+theorem lpqK8Cert0081_real_primal_bound (x : Fin lpqK8Cert0081.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0081 x) :
+    lpqSparsePrimalObjective lpqK8Cert0081 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0081 lpqK8Cert0081_valid x h
+
+def lpqK8Cert0082 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 211,
+  edges := [(0, 4), (1, 5), (2, 4), (2, 6), (3, 5), (3, 6), (4, 7), (5, 7), (6, 7)],
+  sideColors := [0, 0, 0, 0, 1, 1, 1, 0].map (fun x => x != 0),
+  distances := [0, 4, 2, 4, 1, 3, 3, 2, 4, 0, 4, 2, 3, 1, 3, 2, 2, 4, 0, 2, 1, 3, 1, 2, 4, 2, 2, 0, 3, 1, 1, 2, 1, 3, 1, 3, 0, 2, 2, 1, 3, 1, 3, 1, 2, 0, 2, 1, 3, 3, 1, 1, 2, 2, 0, 1, 2, 2, 2, 2, 1, 1, 1, 0],
+  parents := [0, 5, 4, 6, 0, 7, 2, 4, 4, 1, 6, 5, 7, 1, 3, 5, 4, 5, 2, 6, 2, 7, 2, 4, 4, 5, 6, 3, 7, 3, 3, 5, 4, 5, 4, 6, 4, 7, 2, 4, 4, 5, 6, 5, 7, 5, 3, 5, 4, 5, 6, 6, 2, 3, 6, 6, 4, 5, 4, 5, 7, 7, 7, 7],
+  demands := [(0, 1), (0, 3), (1, 2)],
+  weights := [25, 25, 25],
+  dualCuts := [(127, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [(2, ((25 : ℚ) / (1 : ℚ)))],
+  recordedValue := ((50 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0082_valid : lpqSparseCertificateCheck lpqK8Cert0082 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0082_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0082 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0082_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0082.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0082 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0082 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0082 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0082 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0082 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0082 lpqK8Cert0082_semantic_valid) s
+
+theorem lpqK8Cert0082_real_primal_bound (x : Fin lpqK8Cert0082.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0082 x) :
+    lpqSparsePrimalObjective lpqK8Cert0082 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0082 lpqK8Cert0082_valid x h
+
+def lpqK8Cert0083 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 212,
+  edges := [(0, 5), (1, 5), (1, 6), (2, 5), (2, 7), (3, 6), (3, 7), (4, 6), (4, 7)],
+  sideColors := [0, 0, 0, 0, 0, 1, 1, 1].map (fun x => x != 0),
+  distances := [0, 2, 2, 4, 4, 1, 3, 3, 2, 0, 2, 2, 2, 1, 1, 3, 2, 2, 0, 2, 2, 1, 3, 1, 4, 2, 2, 0, 2, 3, 1, 1, 4, 2, 2, 2, 0, 3, 1, 1, 1, 1, 1, 3, 3, 0, 2, 2, 3, 1, 3, 1, 1, 2, 0, 2, 3, 3, 1, 1, 1, 2, 2, 0],
+  parents := [0, 5, 5, 6, 6, 0, 1, 2, 5, 1, 5, 6, 6, 1, 1, 2, 5, 5, 2, 7, 7, 2, 1, 2, 5, 6, 7, 3, 6, 1, 3, 3, 5, 6, 7, 6, 4, 1, 4, 4, 5, 5, 5, 6, 6, 5, 1, 2, 5, 6, 5, 6, 6, 1, 6, 3, 5, 5, 7, 7, 7, 2, 3, 7],
+  demands := [(0, 3), (0, 4)],
+  weights := [25, 25],
+  dualCuts := [(127, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0083_valid : lpqSparseCertificateCheck lpqK8Cert0083 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0083_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0083 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0083_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0083.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0083 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0083 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0083 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0083 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0083 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0083 lpqK8Cert0083_semantic_valid) s
+
+theorem lpqK8Cert0083_real_primal_bound (x : Fin lpqK8Cert0083.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0083 x) :
+    lpqSparsePrimalObjective lpqK8Cert0083 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0083 lpqK8Cert0083_valid x h
+
+def lpqK8Cert0084 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 214,
+  edges := [(0, 6), (1, 7), (2, 3), (2, 4), (2, 5), (3, 6), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 0, 1, 0, 0, 0, 1, 1].map (fun x => x != 0),
+  distances := [0, 4, 3, 2, 2, 2, 1, 3, 4, 0, 3, 2, 2, 2, 3, 1, 3, 3, 0, 1, 1, 1, 2, 2, 2, 2, 1, 0, 2, 2, 1, 1, 2, 2, 1, 2, 0, 2, 1, 1, 2, 2, 1, 2, 2, 0, 1, 1, 1, 3, 2, 1, 1, 1, 0, 2, 3, 1, 2, 1, 1, 1, 2, 0],
+  parents := [0, 7, 3, 6, 6, 6, 0, 3, 6, 1, 3, 7, 7, 7, 3, 1, 6, 7, 2, 2, 2, 2, 3, 3, 6, 7, 3, 3, 2, 2, 3, 3, 6, 7, 4, 2, 4, 2, 4, 4, 6, 7, 5, 2, 2, 5, 5, 5, 6, 7, 3, 6, 6, 6, 6, 3, 6, 7, 3, 7, 7, 7, 3, 7],
+  demands := [(0, 1)],
+  weights := [25],
+  dualCuts := [],
+  dualUpper := [(0, ((25 : ℚ) / (1 : ℚ)))],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0084_valid : lpqSparseCertificateCheck lpqK8Cert0084 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0084_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0084 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0084_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0084.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0084 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0084 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0084 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0084 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0084 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0084 lpqK8Cert0084_semantic_valid) s
+
+theorem lpqK8Cert0084_real_primal_bound (x : Fin lpqK8Cert0084.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0084 x) :
+    lpqSparsePrimalObjective lpqK8Cert0084 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0084 lpqK8Cert0084_valid x h
+
+def lpqK8Cert0085 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 215,
+  edges := [(0, 7), (1, 6), (1, 7), (2, 3), (2, 4), (2, 5), (3, 6), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 0, 1, 0, 0, 0, 1, 1].map (fun x => x != 0),
+  distances := [0, 2, 3, 2, 2, 2, 3, 1, 2, 0, 3, 2, 2, 2, 1, 1, 3, 3, 0, 1, 1, 1, 2, 2, 2, 2, 1, 0, 2, 2, 1, 1, 2, 2, 1, 2, 0, 2, 1, 1, 2, 2, 1, 2, 2, 0, 1, 1, 3, 1, 2, 1, 1, 1, 0, 2, 1, 1, 2, 1, 1, 1, 2, 0],
+  parents := [0, 7, 3, 7, 7, 7, 1, 0, 7, 1, 3, 6, 6, 6, 1, 1, 7, 6, 2, 2, 2, 2, 3, 3, 7, 6, 3, 3, 2, 2, 3, 3, 7, 6, 4, 2, 4, 2, 4, 4, 7, 6, 5, 2, 2, 5, 5, 5, 7, 6, 3, 6, 6, 6, 6, 1, 7, 7, 3, 7, 7, 7, 1, 7],
+  demands := [],
+  weights := [],
+  dualCuts := [],
+  dualUpper := [],
+  recordedValue := ((0 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0085_valid : lpqSparseCertificateCheck lpqK8Cert0085 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0085_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0085 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0085_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0085.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0085 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0085 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0085 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0085 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0085 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0085 lpqK8Cert0085_semantic_valid) s
+
+theorem lpqK8Cert0085_real_primal_bound (x : Fin lpqK8Cert0085.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0085 x) :
+    lpqSparsePrimalObjective lpqK8Cert0085 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0085 lpqK8Cert0085_valid x h
+
+def lpqK8Cert0086 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 216,
+  edges := [(0, 6), (1, 3), (1, 7), (2, 6), (2, 7), (3, 4), (3, 5), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 0, 0, 1, 0, 0, 1, 1].map (fun x => x != 0),
+  distances := [0, 4, 2, 3, 2, 2, 1, 3, 4, 0, 2, 1, 2, 2, 3, 1, 2, 2, 0, 3, 2, 2, 1, 1, 3, 1, 3, 0, 1, 1, 2, 2, 2, 2, 2, 1, 0, 2, 1, 1, 2, 2, 2, 1, 2, 0, 1, 1, 1, 3, 1, 2, 1, 1, 0, 2, 3, 1, 1, 2, 1, 1, 2, 0],
+  parents := [0, 7, 6, 4, 6, 6, 0, 2, 6, 1, 7, 1, 3, 3, 4, 1, 6, 7, 2, 4, 6, 6, 2, 2, 6, 3, 7, 3, 3, 3, 4, 1, 6, 3, 6, 4, 4, 3, 4, 4, 6, 3, 6, 5, 3, 5, 5, 5, 6, 7, 6, 4, 6, 6, 6, 2, 6, 7, 7, 1, 7, 7, 2, 7],
+  demands := [(0, 1)],
+  weights := [25],
+  dualCuts := [],
+  dualUpper := [(0, ((25 : ℚ) / (1 : ℚ)))],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0086_valid : lpqSparseCertificateCheck lpqK8Cert0086 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0086_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0086 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0086_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0086.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0086 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0086 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0086 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0086 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0086 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0086 lpqK8Cert0086_semantic_valid) s
+
+theorem lpqK8Cert0086_real_primal_bound (x : Fin lpqK8Cert0086.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0086 x) :
+    lpqSparsePrimalObjective lpqK8Cert0086 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0086 lpqK8Cert0086_valid x h
+
+def lpqK8Cert0087 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 217,
+  edges := [(0, 4), (1, 4), (1, 7), (2, 5), (2, 7), (3, 5), (3, 7), (4, 6), (5, 6), (6, 7)],
+  sideColors := [0, 0, 0, 0, 1, 1, 0, 1].map (fun x => x != 0),
+  distances := [0, 2, 4, 4, 1, 3, 2, 3, 2, 0, 2, 2, 1, 3, 2, 1, 4, 2, 0, 2, 3, 1, 2, 1, 4, 2, 2, 0, 3, 1, 2, 1, 1, 1, 3, 3, 0, 2, 1, 2, 3, 3, 1, 1, 2, 0, 1, 2, 2, 2, 2, 2, 1, 1, 0, 1, 3, 1, 1, 1, 2, 2, 1, 0],
+  parents := [0, 4, 7, 7, 0, 6, 4, 1, 4, 1, 7, 7, 1, 6, 4, 1, 4, 7, 2, 5, 6, 2, 5, 2, 4, 7, 5, 3, 6, 3, 5, 3, 4, 4, 7, 7, 4, 6, 4, 1, 4, 7, 5, 5, 6, 5, 5, 2, 4, 4, 5, 5, 6, 6, 6, 6, 4, 7, 7, 7, 1, 2, 7, 7],
+  demands := [(0, 2), (0, 3)],
+  weights := [25, 25],
+  dualCuts := [(127, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0087_valid : lpqSparseCertificateCheck lpqK8Cert0087 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0087_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0087 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0087_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0087.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0087 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0087 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0087 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0087 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0087 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0087 lpqK8Cert0087_semantic_valid) s
+
+theorem lpqK8Cert0087_real_primal_bound (x : Fin lpqK8Cert0087.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0087 x) :
+    lpqSparsePrimalObjective lpqK8Cert0087 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0087 lpqK8Cert0087_valid x h
+
+def lpqK8Cert0088 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 218,
+  edges := [(0, 5), (0, 6), (1, 5), (1, 7), (2, 5), (2, 7), (3, 6), (3, 7), (4, 6), (4, 7)],
+  sideColors := [0, 0, 0, 0, 0, 1, 1, 1].map (fun x => x != 0),
+  distances := [0, 2, 2, 2, 2, 1, 1, 3, 2, 0, 2, 2, 2, 1, 3, 1, 2, 2, 0, 2, 2, 1, 3, 1, 2, 2, 2, 0, 2, 3, 1, 1, 2, 2, 2, 2, 0, 3, 1, 1, 1, 1, 1, 3, 3, 0, 2, 2, 1, 3, 3, 1, 1, 2, 0, 2, 3, 1, 1, 1, 1, 2, 2, 0],
+  parents := [0, 5, 5, 6, 6, 0, 0, 1, 5, 1, 5, 7, 7, 1, 0, 1, 5, 5, 2, 7, 7, 2, 0, 2, 6, 7, 7, 3, 6, 0, 3, 3, 6, 7, 7, 6, 4, 0, 4, 4, 5, 5, 5, 6, 6, 5, 0, 1, 6, 5, 5, 6, 6, 0, 6, 3, 5, 7, 7, 7, 7, 1, 3, 7],
+  demands := [],
+  weights := [],
+  dualCuts := [],
+  dualUpper := [],
+  recordedValue := ((0 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0088_valid : lpqSparseCertificateCheck lpqK8Cert0088 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0088_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0088 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0088_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0088.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0088 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0088 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0088 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0088 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0088 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0088 lpqK8Cert0088_semantic_valid) s
+
+theorem lpqK8Cert0088_real_primal_bound (x : Fin lpqK8Cert0088.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0088 x) :
+    lpqSparsePrimalObjective lpqK8Cert0088 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0088 lpqK8Cert0088_valid x h
+
+def lpqK8Cert0089 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 219,
+  edges := [(0, 4), (0, 7), (1, 4), (1, 7), (2, 5), (2, 7), (3, 5), (3, 7), (4, 6), (5, 6), (6, 7)],
+  sideColors := [0, 0, 0, 0, 1, 1, 0, 1].map (fun x => x != 0),
+  distances := [0, 2, 2, 2, 1, 3, 2, 1, 2, 0, 2, 2, 1, 3, 2, 1, 2, 2, 0, 2, 3, 1, 2, 1, 2, 2, 2, 0, 3, 1, 2, 1, 1, 1, 3, 3, 0, 2, 1, 2, 3, 3, 1, 1, 2, 0, 1, 2, 2, 2, 2, 2, 1, 1, 0, 1, 1, 1, 1, 1, 2, 2, 1, 0],
+  parents := [0, 4, 7, 7, 0, 6, 4, 0, 4, 1, 7, 7, 1, 6, 4, 1, 7, 7, 2, 5, 6, 2, 5, 2, 7, 7, 5, 3, 6, 3, 5, 3, 4, 4, 7, 7, 4, 6, 4, 0, 7, 7, 5, 5, 6, 5, 5, 2, 4, 4, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 0, 2, 7, 7],
+  demands := [],
+  weights := [],
+  dualCuts := [],
+  dualUpper := [],
+  recordedValue := ((0 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0089_valid : lpqSparseCertificateCheck lpqK8Cert0089 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0089_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0089 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0089_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0089.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0089 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0089 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0089 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0089 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0089 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0089 lpqK8Cert0089_semantic_valid) s
+
+theorem lpqK8Cert0089_real_primal_bound (x : Fin lpqK8Cert0089.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0089 x) :
+    lpqSparsePrimalObjective lpqK8Cert0089 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0089 lpqK8Cert0089_valid x h
+
+def lpqK8Cert0090 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 220,
+  edges := [(0, 3), (1, 6), (1, 7), (2, 6), (2, 7), (3, 4), (3, 5), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 0, 0, 1, 0, 0, 1, 1].map (fun x => x != 0),
+  distances := [0, 4, 4, 1, 2, 2, 3, 3, 4, 0, 2, 3, 2, 2, 1, 1, 4, 2, 0, 3, 2, 2, 1, 1, 1, 3, 3, 0, 1, 1, 2, 2, 2, 2, 2, 1, 0, 2, 1, 1, 2, 2, 2, 1, 2, 0, 1, 1, 3, 1, 1, 2, 1, 1, 0, 2, 3, 1, 1, 2, 1, 1, 2, 0],
+  parents := [0, 6, 6, 0, 3, 3, 4, 4, 3, 1, 6, 4, 6, 6, 1, 1, 3, 6, 2, 4, 6, 6, 2, 2, 3, 6, 6, 3, 3, 3, 4, 4, 3, 6, 6, 4, 4, 3, 4, 4, 3, 6, 6, 5, 3, 5, 5, 5, 3, 6, 6, 4, 6, 6, 6, 1, 3, 7, 7, 4, 7, 7, 1, 7],
+  demands := [(0, 1), (0, 2)],
+  weights := [25, 25],
+  dualCuts := [(127, ((25 : ℚ) / (1 : ℚ)))],
+  dualUpper := [],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0090_valid : lpqSparseCertificateCheck lpqK8Cert0090 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0090_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0090 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0090_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0090.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0090 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0090 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0090 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0090 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0090 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0090 lpqK8Cert0090_semantic_valid) s
+
+theorem lpqK8Cert0090_real_primal_bound (x : Fin lpqK8Cert0090.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0090 x) :
+    lpqSparsePrimalObjective lpqK8Cert0090 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0090 lpqK8Cert0090_valid x h
+
+def lpqK8Cert0091 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 221,
+  edges := [(0, 4), (0, 6), (1, 4), (1, 7), (2, 6), (2, 7), (3, 6), (3, 7), (4, 5), (5, 6), (5, 7)],
+  sideColors := [0, 0, 0, 0, 1, 0, 1, 1].map (fun x => x != 0),
+  distances := [0, 2, 2, 2, 1, 2, 1, 3, 2, 0, 2, 2, 1, 2, 3, 1, 2, 2, 0, 2, 3, 2, 1, 1, 2, 2, 2, 0, 3, 2, 1, 1, 1, 1, 3, 3, 0, 1, 2, 2, 2, 2, 2, 2, 1, 0, 1, 1, 1, 3, 1, 1, 2, 1, 0, 2, 3, 1, 1, 1, 2, 1, 2, 0],
+  parents := [0, 4, 6, 6, 0, 4, 0, 1, 4, 1, 7, 7, 1, 4, 0, 1, 6, 7, 2, 6, 0, 6, 2, 2, 6, 7, 6, 3, 0, 6, 3, 3, 4, 4, 6, 6, 4, 4, 0, 1, 4, 4, 6, 6, 5, 5, 5, 5, 6, 4, 6, 6, 0, 6, 6, 2, 4, 7, 7, 7, 1, 7, 2, 7],
+  demands := [],
+  weights := [],
+  dualCuts := [],
+  dualUpper := [],
+  recordedValue := ((0 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0091_valid : lpqSparseCertificateCheck lpqK8Cert0091 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0091_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0091 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0091_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0091.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0091 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0091 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0091 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0091 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0091 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0091 lpqK8Cert0091_semantic_valid) s
+
+theorem lpqK8Cert0091_real_primal_bound (x : Fin lpqK8Cert0091.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0091 x) :
+    lpqSparsePrimalObjective lpqK8Cert0091 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0091 lpqK8Cert0091_valid x h
+
+def lpqK8Cert0092 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 222,
+  edges := [(0, 3), (0, 7), (1, 6), (1, 7), (2, 6), (2, 7), (3, 4), (3, 5), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 0, 0, 1, 0, 0, 1, 1].map (fun x => x != 0),
+  distances := [0, 2, 2, 1, 2, 2, 3, 1, 2, 0, 2, 3, 2, 2, 1, 1, 2, 2, 0, 3, 2, 2, 1, 1, 1, 3, 3, 0, 1, 1, 2, 2, 2, 2, 2, 1, 0, 2, 1, 1, 2, 2, 2, 1, 2, 0, 1, 1, 3, 1, 1, 2, 1, 1, 0, 2, 1, 1, 1, 2, 1, 1, 2, 0],
+  parents := [0, 7, 7, 0, 3, 3, 4, 0, 7, 1, 6, 4, 6, 6, 1, 1, 7, 6, 2, 4, 6, 6, 2, 2, 3, 7, 7, 3, 3, 3, 4, 0, 3, 6, 6, 4, 4, 3, 4, 4, 3, 6, 6, 5, 3, 5, 5, 5, 7, 6, 6, 4, 6, 6, 6, 1, 7, 7, 7, 0, 7, 7, 1, 7],
+  demands := [],
+  weights := [],
+  dualCuts := [],
+  dualUpper := [],
+  recordedValue := ((0 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0092_valid : lpqSparseCertificateCheck lpqK8Cert0092 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0092_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0092 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0092_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0092.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0092 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0092 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0092 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0092 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0092 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0092 lpqK8Cert0092_semantic_valid) s
+
+theorem lpqK8Cert0092_real_primal_bound (x : Fin lpqK8Cert0092.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0092 x) :
+    lpqSparsePrimalObjective lpqK8Cert0092 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0092 lpqK8Cert0092_valid x h
+
+def lpqK8Cert0093 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 223,
+  edges := [(0, 6), (0, 7), (1, 6), (1, 7), (2, 3), (2, 4), (2, 5), (3, 6), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)],
+  sideColors := [0, 0, 1, 0, 0, 0, 1, 1].map (fun x => x != 0),
+  distances := [0, 2, 3, 2, 2, 2, 1, 1, 2, 0, 3, 2, 2, 2, 1, 1, 3, 3, 0, 1, 1, 1, 2, 2, 2, 2, 1, 0, 2, 2, 1, 1, 2, 2, 1, 2, 0, 2, 1, 1, 2, 2, 1, 2, 2, 0, 1, 1, 1, 1, 2, 1, 1, 1, 0, 2, 1, 1, 2, 1, 1, 1, 2, 0],
+  parents := [0, 6, 3, 6, 6, 6, 0, 0, 6, 1, 3, 6, 6, 6, 1, 1, 6, 6, 2, 2, 2, 2, 3, 3, 6, 6, 3, 3, 2, 2, 3, 3, 6, 6, 4, 2, 4, 2, 4, 4, 6, 6, 5, 2, 2, 5, 5, 5, 6, 6, 3, 6, 6, 6, 6, 0, 7, 7, 3, 7, 7, 7, 0, 7],
+  demands := [],
+  weights := [],
+  dualCuts := [],
+  dualUpper := [],
+  recordedValue := ((0 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0093_valid : lpqSparseCertificateCheck lpqK8Cert0093 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0093_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0093 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0093_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0093.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0093 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0093 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0093 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0093 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0093 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0093 lpqK8Cert0093_semantic_valid) s
+
+theorem lpqK8Cert0093_real_primal_bound (x : Fin lpqK8Cert0093.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0093 x) :
+    lpqSparsePrimalObjective lpqK8Cert0093 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0093 lpqK8Cert0093_valid x h
+
+def lpqK8Cert0094 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 225,
+  edges := [(0, 7), (1, 5), (1, 6), (1, 7), (2, 5), (2, 6), (2, 7), (3, 5), (3, 6), (3, 7), (4, 5), (4, 6), (4, 7)],
+  sideColors := [0, 0, 0, 0, 0, 1, 1, 1].map (fun x => x != 0),
+  distances := [0, 2, 2, 2, 2, 3, 3, 1, 2, 0, 2, 2, 2, 1, 1, 1, 2, 2, 0, 2, 2, 1, 1, 1, 2, 2, 2, 0, 2, 1, 1, 1, 2, 2, 2, 2, 0, 1, 1, 1, 3, 1, 1, 1, 1, 0, 2, 2, 3, 1, 1, 1, 1, 2, 0, 2, 1, 1, 1, 1, 1, 2, 2, 0],
+  parents := [0, 7, 7, 7, 7, 1, 1, 0, 7, 1, 5, 5, 5, 1, 1, 1, 7, 5, 2, 5, 5, 2, 2, 2, 7, 5, 5, 3, 5, 3, 3, 3, 7, 5, 5, 5, 4, 4, 4, 4, 7, 5, 5, 5, 5, 5, 1, 1, 7, 6, 6, 6, 6, 1, 6, 1, 7, 7, 7, 7, 7, 1, 1, 7],
+  demands := [],
+  weights := [],
+  dualCuts := [],
+  dualUpper := [],
+  recordedValue := ((0 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0094_valid : lpqSparseCertificateCheck lpqK8Cert0094 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0094_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0094 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0094_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0094.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0094 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0094 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0094 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0094 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0094 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0094 lpqK8Cert0094_semantic_valid) s
+
+theorem lpqK8Cert0094_real_primal_bound (x : Fin lpqK8Cert0094.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0094 x) :
+    lpqSparsePrimalObjective lpqK8Cert0094 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0094 lpqK8Cert0094_valid x h
+
+def lpqK8Cert0095 : LPQSparseCertificate := {
+  vertexCount := 8,
+  sourceIndex := 226,
+  edges := [(0, 5), (1, 6), (1, 7), (2, 5), (2, 6), (2, 7), (3, 5), (3, 6), (3, 7), (4, 5), (4, 6), (4, 7)],
+  sideColors := [0, 0, 0, 0, 0, 1, 1, 1].map (fun x => x != 0),
+  distances := [0, 4, 2, 2, 2, 1, 3, 3, 4, 0, 2, 2, 2, 3, 1, 1, 2, 2, 0, 2, 2, 1, 1, 1, 2, 2, 2, 0, 2, 1, 1, 1, 2, 2, 2, 2, 0, 1, 1, 1, 1, 3, 1, 1, 1, 0, 2, 2, 3, 1, 1, 1, 1, 2, 0, 2, 3, 1, 1, 1, 1, 2, 2, 0],
+  parents := [0, 6, 5, 5, 5, 0, 2, 2, 5, 1, 6, 6, 6, 2, 1, 1, 5, 6, 2, 5, 5, 2, 2, 2, 5, 6, 5, 3, 5, 3, 3, 3, 5, 6, 5, 5, 4, 4, 4, 4, 5, 6, 5, 5, 5, 5, 2, 2, 5, 6, 6, 6, 6, 2, 6, 1, 5, 7, 7, 7, 7, 2, 1, 7],
+  demands := [(0, 1)],
+  weights := [25],
+  dualCuts := [],
+  dualUpper := [(0, ((25 : ℚ) / (1 : ℚ)))],
+  recordedValue := ((25 : ℚ) / (1 : ℚ))
+}
+theorem lpqK8Cert0095_valid : lpqSparseCertificateCheck lpqK8Cert0095 = true := by
+  decide +kernel
+
+theorem lpqK8Cert0095_semantic_valid : lpqSparseGraphSemanticCheck lpqK8Cert0095 = true := by
+  classical
+  decide +kernel
+
+theorem lpqK8Cert0095_distances_are_shortest :
+    ∀ s : Fin lpqK8Cert0095.vertexCount, ∀ t,
+      (∀ k, LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0095 u.val v.val) s k t →
+        lpqSparseDistanceAt lpqK8Cert0095 s.val t.val ≤ k) ∧
+      LPQSparseWalk (fun u v => lpqSparseAdjacent lpqK8Cert0095 u.val v.val) s
+        (lpqSparseDistanceAt lpqK8Cert0095 s.val t.val) t := by
+  intro s
+  exact lpqSparseSemanticDistances_are_shortest lpqK8Cert0095 (lpqSparseGraphSemanticCheck_sound lpqK8Cert0095 lpqK8Cert0095_semantic_valid) s
+
+theorem lpqK8Cert0095_real_primal_bound (x : Fin lpqK8Cert0095.demands.length → ℝ)
+    (h : lpqSparseLPQFeasible lpqK8Cert0095 x) :
+    lpqSparsePrimalObjective lpqK8Cert0095 x ≤ (8 : ℝ) ^ 2 := by
+  exact lpq_sparse_certificate_bounds_lp_feasible lpqK8Cert0095 lpqK8Cert0095_valid x h
+
+end Erdos23

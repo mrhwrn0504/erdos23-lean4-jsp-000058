@@ -1,0 +1,1457 @@
+import Erdos23.ResidueProduct
+import Erdos23.LinearCertificate
+import Erdos23.Localisation
+import Erdos23.Horn
+import Erdos23.HornEmbedding
+import Erdos23.MomentMatrix
+import Erdos23.MCCutValidity
+import Erdos23.LocalizedGram
+import Erdos23.IndependentSampling
+import Erdos23.DeletionTransition
+import Erdos23.CutProbability
+import Erdos23.RandomizedCut
+import Erdos23.CutTransfer
+import Erdos23.Myc5Obstruction
+import Erdos23.WeightedFiveCycle
+import Erdos23.CyclicMass
+import Erdos23.WeightedHalfCut
+import Erdos23.Blowup
+import Erdos23.GeneralBlowup
+import Erdos23.NeighborhoodCut
+import Erdos23.MidDensityCuts
+import Erdos23.EdgeSeededAverage
+import Erdos23.MaximalTriangleFree
+import Erdos23.AndrasfaiErdosSos
+import Erdos23.ResidualReduction
+import Erdos23.ResidualStrengthening
+import Erdos23.SmallOrderBase
+import Erdos23.ComponentReduction
+import Erdos23.RationalLDLT
+import Erdos23.Order7RationalCertCheck
+import Erdos23.Order7RationalCertCheck2
+import Erdos23.Order7RationalCertCheck3
+import Erdos23.Order7RationalCertCheck4
+import Erdos23.Order7RationalCertCheck5
+import Erdos23.Order7RationalCertCheck6
+import Erdos23.Order7RationalCertCheck7
+import Erdos23.Order7RationalCertCheck8
+import Erdos23.Order7RationalCertCheck9
+import Erdos23.Order7RationalCertCheck10
+import Erdos23.Order7GlobalLHSCheck
+import Erdos23.Order7BasisCheck
+import Erdos23.Order7TailLHSCheck
+import Erdos23.Order7LowerTailSOS1
+import Erdos23.Order7LowerTailSOS2
+import Erdos23.Order7LowerTailSOS3
+import Erdos23.Order7LowerTailSOS4
+import Erdos23.Order7LowerTailSOS5
+import Erdos23.Order7LowerTailSOS6
+import Erdos23.Order7UpperTailSOS1
+import Erdos23.Order7UpperTailSOS2
+import Erdos23.Order7UpperTailSOS3
+import Erdos23.Order7UpperTailSOS4
+import Erdos23.Order7UpperTailSOS5
+import Erdos23.ClebschGraph
+import Erdos23.Order7Consistency
+import Erdos23.Order7SamplingBridge
+import Erdos23.ResidualCoreProperties
+import Erdos23.Loc8Alignment
+import Erdos23.FlagRowSoundness
+import Erdos23.GammaBridge
+import Erdos23.TwoCutMomentBridge
+import Erdos23.CactusMomentBridge
+import Erdos23.CactusGamma
+import Erdos23.TreeCutDistance
+import Erdos23.ForestGamma
+import Erdos23.EvenCycleGamma
+import Erdos23.UnicyclicGamma
+import Erdos23.PseudoforestGamma
+import Erdos23.LPQBridge
+import Erdos23.LPQSparseDistanceCertificate
+import Erdos23.LPQCertificateExample
+import Erdos23.LPQAtlasDualCertificates
+import Erdos23.LPQSparseCertificateChecks
+import Erdos23.StructuralBounds
+import Erdos23.AssignmentMatrix
+import Erdos23.IntegralRounding
+import Erdos23.DeletionLift
+import Erdos23.K8Normalization
+import Erdos23.BlockNormalization
+import Erdos23.CutGeometry
+import Erdos23.SimpleGraphCut
+import Erdos23.Loc6Scalar
+import Erdos23.Loc6RootTypes
+import Erdos23.Loc6RootOrbit
+import Erdos23.Loc6RootOrbitAction
+import Erdos23.Loc6Coverage
+import Erdos23.Loc6Alignment
+import Erdos23.Loc6StoredRowAlignment
+import Erdos23.Loc6Block0RootAlignment
+import Erdos23.Loc6Block1Root0
+import Erdos23.Loc6Block1Root1
+import Erdos23.Loc6Block1Root2
+import Erdos23.Loc6Block1Root3
+import Erdos23.Loc6Block1Root4
+import Erdos23.Loc6Block1Root5
+import Erdos23.Loc6Block1Root6
+import Erdos23.Loc6Block1Root7
+import Erdos23.Loc6Block1Root8
+import Erdos23.Loc6Block1Root9
+import Erdos23.Loc6Block1Root10
+import Erdos23.Loc6Block1Root11
+import Erdos23.Loc6Block1Root12
+import Erdos23.Loc6Block1Root13
+import Erdos23.Loc6Block1Root14
+import Erdos23.Loc6Block1Root15
+import Erdos23.Loc6Block1Root16
+import Erdos23.Loc6Block1Root17
+import Erdos23.Loc6Block1Root18
+import Erdos23.Loc6Block1Root19
+import Erdos23.Loc6Block1Root20
+import Erdos23.Loc6Block1Root21
+import Erdos23.Loc6Block1Root22
+import Erdos23.Loc6Block1Root23
+import Erdos23.Loc6Block1Root24
+import Erdos23.Loc6Block1Root25
+import Erdos23.Loc6Block1Root26
+import Erdos23.Loc6Block1Root27
+import Erdos23.Loc6Block1Root28
+import Erdos23.Loc6Block1Root29
+import Erdos23.Loc6Block1Root30
+import Erdos23.Loc6Block1Root31
+import Erdos23.Loc6Block1Root32
+import Erdos23.Loc6Block1Root33
+import Erdos23.Loc6Block1Root34
+import Erdos23.Loc6Block1Root35
+import Erdos23.Loc6Block1Root36
+import Erdos23.Loc6Block1Root37
+import Erdos23.Loc6Block2Root0
+import Erdos23.Loc6Block2Root1
+import Erdos23.Loc6Block2Root2
+import Erdos23.Loc6Block2Root3
+import Erdos23.Loc6Block2Root4
+import Erdos23.Loc6Block2Root5
+import Erdos23.Loc6Block2Root6
+import Erdos23.Loc6Block2Root7
+import Erdos23.Loc6Block2Root8
+import Erdos23.Loc6Block2Root9
+import Erdos23.Loc6Block2Root10
+import Erdos23.Loc6Block2Root11
+import Erdos23.Loc6Block2Root12
+import Erdos23.Loc6Block2Root13
+import Erdos23.Loc6Block2Root14
+import Erdos23.Loc6Block2Root15
+import Erdos23.Loc6Block2Root16
+import Erdos23.Loc6Block2Root17
+import Erdos23.Loc6Block2Root18
+import Erdos23.Loc6Block2Root19
+import Erdos23.Loc6Block2Root20
+import Erdos23.Loc6Block2Root21
+import Erdos23.Loc6Block2Root22
+import Erdos23.Loc6Block2Root23
+import Erdos23.Loc6Block2Root24
+import Erdos23.Loc6Block2Root25
+import Erdos23.Loc6Block2Root26
+import Erdos23.Loc6Block2Root27
+import Erdos23.Loc6Block2Root28
+import Erdos23.Loc6Block2Root29
+import Erdos23.Loc6Block2Root30
+import Erdos23.Loc6Block2Root31
+import Erdos23.Loc6Block2Root32
+import Erdos23.Loc6Block2Root33
+import Erdos23.Loc6Block2Root34
+import Erdos23.Loc6Block2Root35
+import Erdos23.Loc6Block2Root36
+import Erdos23.Loc6Block2Root37
+import Erdos23.Loc6Block3Root0
+import Erdos23.Loc6Block3Root1
+import Erdos23.Loc6Block3Root2
+import Erdos23.Loc6Block3Root3
+import Erdos23.Loc6Block3Root4
+import Erdos23.Loc6Block3Root5
+import Erdos23.Loc6Block3Root6
+import Erdos23.Loc6Block3Root7
+import Erdos23.Loc6Block3Root8
+import Erdos23.Loc6Block3Root9
+import Erdos23.Loc6Block3Root10
+import Erdos23.Loc6Block3Root11
+import Erdos23.Loc6Block3Root12
+import Erdos23.Loc6Block3Root13
+import Erdos23.Loc6Block3Root14
+import Erdos23.Loc6Block3Root15
+import Erdos23.Loc6Block3Root16
+import Erdos23.Loc6Block3Root17
+import Erdos23.Loc6Block3Root18
+import Erdos23.Loc6Block3Root19
+import Erdos23.Loc6Block3Root20
+import Erdos23.Loc6Block3Root21
+import Erdos23.Loc6Block3Root22
+import Erdos23.Loc6Block3Root23
+import Erdos23.Loc6Block3Root24
+import Erdos23.Loc6Block3Root25
+import Erdos23.Loc6Block3Root26
+import Erdos23.Loc6Block3Root27
+import Erdos23.Loc6Block3Root28
+import Erdos23.Loc6Block3Root29
+import Erdos23.Loc6Block3Root30
+import Erdos23.Loc6Block3Root31
+import Erdos23.Loc6Block3Root32
+import Erdos23.Loc6Block3Root33
+import Erdos23.Loc6Block3Root34
+import Erdos23.Loc6Block3Root35
+import Erdos23.Loc6Block3Root36
+import Erdos23.Loc6Block3Root37
+import Erdos23.Loc6Block4Root0
+import Erdos23.Loc6Block4Root1
+import Erdos23.Loc6Block4Root2
+import Erdos23.Loc6Block4Root3
+import Erdos23.Loc6Block4Root4
+import Erdos23.Loc6Block4Root5
+import Erdos23.Loc6Block4Root6
+import Erdos23.Loc6Block4Root7
+import Erdos23.Loc6Block4Root8
+import Erdos23.Loc6Block4Root9
+import Erdos23.Loc6Block4Root10
+import Erdos23.Loc6Block4Root11
+import Erdos23.Loc6Block4Root12
+import Erdos23.Loc6Block4Root13
+import Erdos23.Loc6Block4Root14
+import Erdos23.Loc6Block4Root15
+import Erdos23.Loc6Block4Root16
+import Erdos23.Loc6Block4Root17
+import Erdos23.Loc6Block4Root18
+import Erdos23.Loc6Block4Root19
+import Erdos23.Loc6Block4Root20
+import Erdos23.Loc6Block4Root21
+import Erdos23.Loc6Block4Root22
+import Erdos23.Loc6Block4Root23
+import Erdos23.Loc6Block4Root24
+import Erdos23.Loc6Block4Root25
+import Erdos23.Loc6Block4Root26
+import Erdos23.Loc6Block4Root27
+import Erdos23.Loc6Block4Root28
+import Erdos23.Loc6Block4Root29
+import Erdos23.Loc6Block4Root30
+import Erdos23.Loc6Block4Root31
+import Erdos23.Loc6Block4Root32
+import Erdos23.Loc6Block4Root33
+import Erdos23.Loc6Block4Root34
+import Erdos23.Loc6Block4Root35
+import Erdos23.Loc6Block4Root36
+import Erdos23.Loc6Block4Root37
+import Erdos23.Loc6Block5Root0
+import Erdos23.Loc6Block5Root1
+import Erdos23.Loc6Block5Root2
+import Erdos23.Loc6Block5Root3
+import Erdos23.Loc6Block5Root4
+import Erdos23.Loc6Block5Root5
+import Erdos23.Loc6Block5Root6
+import Erdos23.Loc6Block5Root7
+import Erdos23.Loc6Block5Root8
+import Erdos23.Loc6Block5Root9
+import Erdos23.Loc6Block5Root10
+import Erdos23.Loc6Block5Root11
+import Erdos23.Loc6Block5Root12
+import Erdos23.Loc6Block5Root13
+import Erdos23.Loc6Block5Root14
+import Erdos23.Loc6Block5Root15
+import Erdos23.Loc6Block5Root16
+import Erdos23.Loc6Block5Root17
+import Erdos23.Loc6Block5Root18
+import Erdos23.Loc6Block5Root19
+import Erdos23.Loc6Block5Root20
+import Erdos23.Loc6Block5Root21
+import Erdos23.Loc6Block5Root22
+import Erdos23.Loc6Block5Root23
+import Erdos23.Loc6Block5Root24
+import Erdos23.Loc6Block5Root25
+import Erdos23.Loc6Block5Root26
+import Erdos23.Loc6Block5Root27
+import Erdos23.Loc6Block5Root28
+import Erdos23.Loc6Block5Root29
+import Erdos23.Loc6Block5Root30
+import Erdos23.Loc6Block5Root31
+import Erdos23.Loc6Block5Root32
+import Erdos23.Loc6Block5Root33
+import Erdos23.Loc6Block5Root34
+import Erdos23.Loc6Block5Root35
+import Erdos23.Loc6Block5Root36
+import Erdos23.Loc6Block5Root37
+import Erdos23.Loc6Block6Root0
+import Erdos23.Loc6Block6Root1
+import Erdos23.Loc6Block6Root2
+import Erdos23.Loc6Block6Root3
+import Erdos23.Loc6Block6Root4
+import Erdos23.Loc6Block6Root5
+import Erdos23.Loc6Block6Root6
+import Erdos23.Loc6Block6Root7
+import Erdos23.Loc6Block6Root8
+import Erdos23.Loc6Block6Root9
+import Erdos23.Loc6Block6Root10
+import Erdos23.Loc6Block6Root11
+import Erdos23.Loc6Block6Root12
+import Erdos23.Loc6Block6Root13
+import Erdos23.Loc6Block6Root14
+import Erdos23.Loc6Block6Root15
+import Erdos23.Loc6Block6Root16
+import Erdos23.Loc6Block6Root17
+import Erdos23.Loc6Block6Root18
+import Erdos23.Loc6Block6Root19
+import Erdos23.Loc6Block6Root20
+import Erdos23.Loc6Block6Root21
+import Erdos23.Loc6Block6Root22
+import Erdos23.Loc6Block6Root23
+import Erdos23.Loc6Block6Root24
+import Erdos23.Loc6Block6Root25
+import Erdos23.Loc6Block6Root26
+import Erdos23.Loc6Block6Root27
+import Erdos23.Loc6Block6Root28
+import Erdos23.Loc6Block6Root29
+import Erdos23.Loc6Block6Root30
+import Erdos23.Loc6Block6Root31
+import Erdos23.Loc6Block6Root32
+import Erdos23.Loc6Block6Root33
+import Erdos23.Loc6Block6Root34
+import Erdos23.Loc6Block6Root35
+import Erdos23.Loc6Block6Root36
+import Erdos23.Loc6Block6Root37
+import Erdos23.Loc6Block7Root0
+import Erdos23.Loc6Block7Root1
+import Erdos23.Loc6Block7Root2
+import Erdos23.Loc6Block7Root3
+import Erdos23.Loc6Block7Root4
+import Erdos23.Loc6Block7Root5
+import Erdos23.Loc6Block7Root6
+import Erdos23.Loc6Block7Root7
+import Erdos23.Loc6Block7Root8
+import Erdos23.Loc6Block7Root9
+import Erdos23.Loc6Block7Root10
+import Erdos23.Loc6Block7Root11
+import Erdos23.Loc6Block7Root12
+import Erdos23.Loc6Block7Root13
+import Erdos23.Loc6Block7Root14
+import Erdos23.Loc6Block7Root15
+import Erdos23.Loc6Block7Root16
+import Erdos23.Loc6Block7Root17
+import Erdos23.Loc6Block7Root18
+import Erdos23.Loc6Block7Root19
+import Erdos23.Loc6Block7Root20
+import Erdos23.Loc6Block7Root21
+import Erdos23.Loc6Block7Root22
+import Erdos23.Loc6Block7Root23
+import Erdos23.Loc6Block7Root24
+import Erdos23.Loc6Block7Root25
+import Erdos23.Loc6Block7Root26
+import Erdos23.Loc6Block7Root27
+import Erdos23.Loc6Block7Root28
+import Erdos23.Loc6Block7Root29
+import Erdos23.Loc6Block7Root30
+import Erdos23.Loc6Block7Root31
+import Erdos23.Loc6Block7Root32
+import Erdos23.Loc6Block7Root33
+import Erdos23.Loc6Block7Root34
+import Erdos23.Loc6Block7Root35
+import Erdos23.Loc6Block7Root36
+import Erdos23.Loc6Block7Root37
+import Erdos23.Loc6Block8Root0
+import Erdos23.Loc6Block8Root1
+import Erdos23.Loc6Block8Root2
+import Erdos23.Loc6Block8Root3
+import Erdos23.Loc6Block8Root4
+import Erdos23.Loc6Block8Root5
+import Erdos23.Loc6Block8Root6
+import Erdos23.Loc6Block8Root7
+import Erdos23.Loc6Block8Root8
+import Erdos23.Loc6Block8Root9
+import Erdos23.Loc6Block8Root10
+import Erdos23.Loc6Block8Root11
+import Erdos23.Loc6Block8Root12
+import Erdos23.Loc6Block8Root13
+import Erdos23.Loc6Block8Root14
+import Erdos23.Loc6Block8Root15
+import Erdos23.Loc6Block8Root16
+import Erdos23.Loc6Block8Root17
+import Erdos23.Loc6Block8Root18
+import Erdos23.Loc6Block8Root19
+import Erdos23.Loc6Block8Root20
+import Erdos23.Loc6Block8Root21
+import Erdos23.Loc6Block8Root22
+import Erdos23.Loc6Block8Root23
+import Erdos23.Loc6Block8Root24
+import Erdos23.Loc6Block8Root25
+import Erdos23.Loc6Block8Root26
+import Erdos23.Loc6Block8Root27
+import Erdos23.Loc6Block8Root28
+import Erdos23.Loc6Block8Root29
+import Erdos23.Loc6Block8Root30
+import Erdos23.Loc6Block8Root31
+import Erdos23.Loc6Block8Root32
+import Erdos23.Loc6Block8Root33
+import Erdos23.Loc6Block8Root34
+import Erdos23.Loc6Block8Root35
+import Erdos23.Loc6Block8Root36
+import Erdos23.Loc6Block8Root37
+import Erdos23.Loc6EmptyBlock
+import Erdos23.Loc6FourEmptyRoot
+import Erdos23.Loc6FourEmptyRootExtras
+import Erdos23.Loc6FourEmptyRootGraph2
+import Erdos23.Loc6FourEmptyRootGraph3
+import Erdos23.Loc6FourEmptyRootGraph4
+import Erdos23.Loc6FourEmptyRootGraph5
+import Erdos23.Loc6FourEmptyRootGraph6
+import Erdos23.Loc6FourEmptyRootGraph6Symmetry
+import Erdos23.Loc6FourEmptyRootGraph7
+import Erdos23.Loc6FourEmptyRootGraph8
+import Erdos23.Loc6FourEmptyRootGraph9
+import Erdos23.Loc6FourEmptyRootGraph10
+import Erdos23.Loc6FourEmptyRootGraph11
+import Erdos23.Loc6FourEmptyRootGraph12
+import Erdos23.Loc6FourEmptyRootGraph13
+import Erdos23.Loc6FourEmptyRootGraph14
+import Erdos23.Loc6FourEmptyRootGraph15
+import Erdos23.Loc6FourEmptyRootGraph16
+import Erdos23.Loc6FourEmptyRootGraph17
+import Erdos23.Loc6FourEmptyRootGraph18
+import Erdos23.Loc6FourEmptyRootGraph19
+import Erdos23.Loc6FourEmptyRootGraph20
+import Erdos23.Loc6FourEmptyRootGraph21
+import Erdos23.Loc6FourEmptyRootGraph22
+import Erdos23.Loc6Sampling
+import Erdos23.FlagSampling
+import Erdos23.LevelCut
+import Erdos23.LevelCutScalarObstruction
+import Erdos23.WagnerLevels
+import Erdos23.RadiusTwo
+import Erdos23.BranchCuts
+import Erdos23.TwinCenters
+import Erdos23.Radial
+import Erdos23.MixedRadial
+import Erdos23.ConsecutiveDepth
+
+#print axioms Erdos23.product_pair_bound
+#print axioms Erdos23.finite_weighted_row_certificate_sound
+#print axioms Erdos23.negative_score_implies_ratio_bound
+#print axioms Erdos23.localized_band_scalars
+#print axioms Erdos23.localized_slemma_expansion
+#print axioms Erdos23.localized_slemma_from_disjoint_factorizations
+#print axioms Erdos23.localized_slemma_from_finite_product_sampling
+#print axioms Erdos23.localized_slemma_from_finite_vertex_sampling
+#print axioms Erdos23.localized_rows_nonneg
+#print axioms Erdos23.loc6_complement_card
+#print axioms Erdos23.loc6_remaining_vertex_strictMono
+#print axioms Erdos23.loc6_remaining_vertex_mem_complement
+#print axioms Erdos23.loc6_remaining_vertex_range
+#print axioms Erdos23.loc6_matching_partner_involutive
+#print axioms Erdos23.loc6_matching_partner_fixedpoint_free
+#print axioms Erdos23.loc6_matching_edges_01_23
+#print axioms Erdos23.loc6_matching_edges_02_13
+#print axioms Erdos23.loc6_matching_edges_03_12
+#print axioms Erdos23.loc6_matching_pair_edges_set
+#print axioms Erdos23.loc6_graph_pair_indicator_first_eq_one_iff
+#print axioms Erdos23.loc6_graph_pair_indicator_second_eq_one_iff
+#print axioms Erdos23.loc6_graph_ll_pair_average_identity
+#print axioms Erdos23.loc6_graph_hh_pair_average_identity
+#print axioms Erdos23.loc6_graph_lh_pair_average_identity
+#print axioms Erdos23.loc6_matching_enumeration_complete
+#print axioms Erdos23.loc6_matching_enumeration_unique
+#print axioms Erdos23.loc6_ll_pair_average_identity
+#print axioms Erdos23.loc6_hh_pair_average_identity
+#print axioms Erdos23.loc6_lh_pair_average_identity
+#print axioms Erdos23.loc6_pair_outcome_card
+#print axioms Erdos23.loc6_pair_count_C_eq_630
+#print axioms Erdos23.loc6_root_adj_symmetric
+#print axioms Erdos23.loc6_root_adjacency_rows_length
+#print axioms Erdos23.loc6_root_adjacency_row_length
+#print axioms Erdos23.loc6_root_adjacency_row_entries_lt_64
+#print axioms Erdos23.loc6_root_adj_irreflexive
+#print axioms Erdos23.loc6_root_graph_triangle_free
+#print axioms Erdos23.iso_finiteGraphDegree
+#print axioms Erdos23.iso_finiteGraphDegreeProfile
+#print axioms Erdos23.iso_finiteGraphEdgeDegreeMass
+#print axioms Erdos23.loc6_root_iso_signatures_pairwise_distinct
+#print axioms Erdos23.loc6_root_iso_signature_eq_of_iso
+#print axioms Erdos23.loc6_root_graphs_pairwise_nonisomorphic
+#print axioms Erdos23.loc6_edge_index_symmetric
+#print axioms Erdos23.loc6_edge_index_lt_15
+#print axioms Erdos23.loc6_mask_adjacency_symmetric
+#print axioms Erdos23.loc6_root_mask_decodes_adjacency
+#print axioms Erdos23.loc6_empty_root_automorphism_count
+#print axioms Erdos23.loc6_triangle_free_mask_count_block_zero
+#print axioms Erdos23.horn_cubic_identity
+#print axioms Erdos23.horn_copositive
+#print axioms Erdos23.horn_cycle_matrix_agrees
+#print axioms Erdos23.horn_embedded_quadratic_agrees
+#print axioms Erdos23.horn_embedded_copositive
+#print axioms Erdos23.weighted_copositive_moment_nonneg
+#print axioms Erdos23.statewise_psd_cut_row_nonnegative
+#print axioms Erdos23.product_localized_gram_entry_factorizes
+#print axioms Erdos23.product_localized_gram_psd
+#print axioms Erdos23.independent_flag_localized_pair_entry_eq_gram
+#print axioms Erdos23.independent_flag_localized_pair_psd
+#print axioms Erdos23.localized_lower_gram_psd
+#print axioms Erdos23.localized_upper_gram_psd
+#print axioms Erdos23.localized_slemma_gram_psd
+#print axioms Erdos23.finite_product_expectation_factorizes
+#print axioms Erdos23.finite_product_expectation_factorizes_three
+#print axioms Erdos23.finite_iid_tuple_weight_permutation
+#print axioms Erdos23.finite_iid_expectation_permutation_invariant
+#print axioms Erdos23.finite_iid_split_expectation_factorizes
+#print axioms Erdos23.finite_iid_fin_tuple_weight_sum
+#print axioms Erdos23.finite_iid_left_marginal_expectation
+#print axioms Erdos23.finSkipPivotEquiv
+#print axioms Erdos23.finite_iid_skip_marginal_expectation
+#print axioms Erdos23.finite_iid_average_skip_marginal_expectation
+#print axioms Erdos23.finite_iid_induced_pattern_deletion_consistency
+#print axioms Erdos23.finite_deletion_class_probability_eq_count_div
+#print axioms Erdos23.finite_deletion_class_count_le
+#print axioms Erdos23.finite_deletion_class_probability_mem_unitInterval
+#print axioms Erdos23.finite_order10_deletion_probability_eq_count_over_ten
+#print axioms Erdos23.finite_deletion_class_probability_sum
+#print axioms Erdos23.finite_unlabeled_deletion_probability_sum
+#print axioms Erdos23.finite_unlabeled_deletion_count_source_iso_invariant
+#print axioms Erdos23.finite_unlabeled_deletion_probability_source_iso_invariant
+#print axioms Erdos23.finite_unlabeled_deletion_transition_column_sum
+#print axioms Erdos23.finite_unlabeled_deletion_transition_preserves_mass
+#print axioms Erdos23.finite_unlabeled_deletion_transition_order10_entry
+#print axioms Erdos23.finite_unlabeled_graph_pattern_deletion_consistency
+#print axioms Erdos23.binary_cut_probabilities_sum
+#print axioms Erdos23.same_side_probability_range
+#print axioms Erdos23.exists_cost_le_finite_average
+#print axioms Erdos23.exists_cut_with_cost_le_edge_bounds
+#print axioms Erdos23.cardinal_le_n_sq_div_25_of_gamma_bound
+#print axioms Erdos23.gamma_weighted_le_n_sq_of_distance_moment
+#print axioms Erdos23.cutFamilyDistance_le_card
+#print axioms Erdos23.cut_family_unit_capacity_bounds_distance_moment
+#print axioms Erdos23.gamma_bound_of_unit_cut_family
+#print axioms Erdos23.weighted_shifted_square_bound_of_two_cut_moments
+#print axioms Erdos23.cut_finset_capacity_bounds_distance_moment
+#print axioms Erdos23.weighted_shifted_square_bound_of_two_cut_families
+#print axioms Erdos23.tree_path_edge_cut_separates_iff
+#print axioms Erdos23.tree_edge_cut_separation_count_eq_dist
+#print axioms Erdos23.tree_component_cut_lpq_gamma_bound
+#print axioms Erdos23.tree_all_cut_lpq_gamma_bound
+#print axioms Erdos23.tree_edge_component_cut_iff
+#print axioms Erdos23.tree_edge_component_boundary_eq_singleton
+#print axioms Erdos23.tree_edge_component_separates_iff_delete_unreachable
+#print axioms Erdos23.assignment_same_side_entry_range
+#print axioms Erdos23.assignment_same_side_deterministic
+#print axioms Erdos23.independent_binary_pair_weights_sum
+#print axioms Erdos23.independent_binary_pair_same_side_expectation
+#print axioms Erdos23.independent_binary_pair_weight_nonneg
+#print axioms Erdos23.integral_bound_rounds_down
+#print axioms Erdos23.blowup_error_rounds_down
+#print axioms Erdos23.deletion_lift_preserves_total_mass
+#print axioms Erdos23.k8_aggregate_mass_eq_one
+#print axioms Erdos23.normalized_block_mass_eq_one
+#print axioms Erdos23.crossingWalk_same_side_iff_even
+#print axioms Erdos23.even_positive_ne_two_ge_four
+#print axioms Erdos23.trianglefree_edge_no_common_neighbor
+#print axioms Erdos23.cutCount_strict_after_boundary_flip
+#print axioms Erdos23.crossingWalk_snoc
+#print axioms Erdos23.maximum_cut_uncut_edge_preserves_crossing_reachability
+#print axioms Erdos23.trianglefree_uncut_crossing_walk_length_ge_four
+#print axioms Erdos23.maximum_cut_trianglefree_uncut_edge_has_long_crossing_walk
+#print axioms Erdos23.cut_uncut_count_sum
+#print axioms Erdos23.maximum_cut_minimizes_uncut_count
+#print axioms Erdos23.directed_cut_count_eq_two_mul_undirected
+#print axioms Erdos23.directed_uncut_count_eq_two_mul_undirected
+#print axioms Erdos23.exists_maximum_cut
+#print axioms Erdos23.maximum_cut_minimizes_undirected_uncut_edge_count
+#print axioms Erdos23.maximum_cut_uncut_card_le_iff_bipartizing_deletion_bound
+#print axioms Erdos23.uncut_edge_card_le_n_sq_div_25_of_gamma_bound
+#print axioms Erdos23.delete_uncutSubgraph_eq_cutSubgraph
+#print axioms Erdos23.cutSubgraph_isBipartite
+#print axioms Erdos23.exists_bipartizing_deletion_of_gamma_bound
+#print axioms Erdos23.walk_length_exists
+#print axioms Erdos23.exists_walk_attaining_shortestWalkLength
+#print axioms Erdos23.cutSubgraph_walk_length_ge_four
+#print axioms Erdos23.maximum_cut_uncut_edge_connected_in_cutSubgraph
+#print axioms Erdos23.maximum_cut_uncut_edge_shortestWalkLength_ge_four
+#print axioms Erdos23.maximum_cut_cutSubgraphDistance_ge_four
+#print axioms Erdos23.exists_bipartizing_deletion_of_cutSubgraphGamma_bound
+#print axioms Erdos23.exists_coloring_with_uncut_edges_subset_of_bipartizing_deletion
+#print axioms Erdos23.maximum_cut_uncut_count_le_bipartizing_deletion_card
+#print axioms Erdos23.exists_minimum_bipartizing_deletion_of_maximum_cut
+#print axioms Erdos23.maximum_cut_uncut_boundary_le_cut_boundary
+#print axioms Erdos23.cutCount_boundary_partition
+#print axioms Erdos23.cutCount_boundary_flip_eq_uncut
+#print axioms Erdos23.cutCount_internal_flip_eq
+#print axioms Erdos23.directed_uncut_boundary_count_eq_two_mul_undirected
+#print axioms Erdos23.directed_cut_boundary_count_eq_two_mul_undirected
+#print axioms Erdos23.maximum_cut_undirected_boundary_constraint
+#print axioms Erdos23.eligible_indicator_weighted_objective_eq_sum
+#print axioms Erdos23.lpq_indicator_feasible_of_cut_bounds
+#print axioms Erdos23.lpq_exact_dual_certificate_sound
+#print axioms Erdos23.lpq_real_dual_certificate_sound
+#print axioms Erdos23.lpq_rational_dual_certificate_sound_for_real_primal
+#print axioms Erdos23.atlas_order6_two_pair_certificate_bound
+#print axioms Erdos23.atlas_order6_full_lp_certificate_bound
+#print axioms Erdos23.atlas6Graph_edgeFinset_eq
+#print axioms Erdos23.atlas6Graph_edgeFinset_card
+#print axioms Erdos23.atlas6Graph_edges_cross_side
+#print axioms Erdos23.atlas6Graph_triangle_free
+#print axioms Erdos23.atlas6CertificatePairs_eq_eligiblePairs
+#print axioms Erdos23.atlas6Graph_lpq_weighted_bound
+#print axioms Erdos23.lpq_weighted_dual_certificate_sound
+#print axioms Erdos23.path7_sample_dual_bound
+#print axioms Erdos23.path7_primal_is_feasible
+#print axioms Erdos23.path7_primal_objective
+#print axioms Erdos23.path7_sample_optimum_exact
+#print axioms Erdos23.path7_eligible_pair_list_complete
+#print axioms Erdos23.path7_indexed_pair_list_complete
+#print axioms Erdos23.aggregate_fiber_demands_cut_feasible
+#print axioms Erdos23.path7_clone_prefix_lp_bound
+#print axioms Erdos23.path7_clone_fiber_card
+#print axioms Erdos23.path7_edge_clone_fiber_card
+#print axioms Erdos23.path7_edge_crosses_prefix_iff
+#print axioms Erdos23.path7_prefix_boundary_edges_eq_image
+#print axioms Erdos23.path7_prefix_cut_capacity_eq
+#print axioms Erdos23.path7_demand_crosses_prefix
+#print axioms Erdos23.path7_full_clone_lpq_bound
+#print axioms Erdos23.inductiveC4Bound_strictly_below_efps
+#print axioms Erdos23.lpq_extend_feasible_by_zero
+#print axioms Erdos23.lpq_universal_bound_controls_selected_weight
+#print axioms Erdos23.uncutBoundary_edgeFinset_eq_filter
+#print axioms Erdos23.maximum_cut_uncut_indicator_lpq_feasible
+#print axioms Erdos23.exists_bipartizing_deletion_of_lpq_bound
+#print axioms Erdos23.loc6_trianglefree_mask_block_counts_length
+#print axioms Erdos23.loc6_trianglefree_mask_count_block
+#print axioms Erdos23.loc6_trianglefree_mask_block_counts_sum
+#print axioms Erdos23.loc6_trianglefree_mask_block_decomposition
+#print axioms Erdos23.loc6_trianglefree_mask_block_decomposition_unique
+#print axioms Erdos23.loc6_trianglefree_mask_count_all
+#print axioms Erdos23.loc6_root_aut_count_table_length
+#print axioms Erdos23.loc6_root_automorphism_counts_match_table
+#print axioms Erdos23.loc6_root_orbit_size_candidate_sum
+#print axioms Erdos23.loc6_matrix_aut_counts_match_table
+#print axioms Erdos23.loc6_matrix_stabilizer_card_eq_aut_count
+#print axioms Erdos23.loc6_root_matrix_orbit_card
+#print axioms Erdos23.loc6_root_matrix_orbit_card_eq_candidate
+#print axioms Erdos23.loc6_root_matrix_orbit_card_sum
+#print axioms Erdos23.loc6_root_matrix_orbits_pairwise_disjoint
+#print axioms Erdos23.loc6_root_matrix_orbit_union_card
+#print axioms Erdos23.loc6_root_matrix_action_mask_eq_relabel
+#print axioms Erdos23.loc6_root_matrix_orbit_mask_mem_relabel_orbit
+#print axioms Erdos23.loc6_edge_index_inj_upper
+#print axioms Erdos23.loc6_mask_from_adj_edge_sum
+#print axioms Erdos23.loc6_mask_from_adj_edge_index_sum
+#print axioms Erdos23.loc6_mask_from_adj_testBit
+#print axioms Erdos23.loc6_mask_from_adj_roundtrip
+#print axioms Erdos23.loc6_mask_bound
+#print axioms Erdos23.loc6_listed_decodes
+#print axioms Erdos23.loc6_listed_is_valid
+#print axioms Erdos23.loc6_encode_listed_bijective
+#print axioms Erdos23.loc6_trianglefree_mask_covered
+#print axioms Erdos23.loc6_root_classification
+#print axioms Erdos23.loc6_sampled_classification
+#print axioms Erdos23.loc6_sampled_id_iff
+#print axioms Erdos23.loc6_groups_sum
+#print axioms Erdos23.loc6_groups_count
+#print axioms Erdos23.loc6_group_scalar_rows
+#print axioms Erdos23.loc6_stored_alignment_certificate_valid
+#print axioms Erdos23.loc6_root_mass_signature_shapes
+#print axioms Erdos23.loc6_reported_matrix_file_hashes_valid
+#print axioms Erdos23.loc6_stored_row_map_valid
+#print axioms Erdos23.loc6_root_mass_signatures_align
+#print axioms Erdos23.loc6_expected_root_mass_signatures_nodup
+#print axioms Erdos23.loc6_stored_root_mass_signatures_nodup
+#print axioms Erdos23.loc6_stored_flag_dimensions
+#print axioms Erdos23.loc6_stored_flag_code_shapes
+#print axioms Erdos23.loc6_stored_flags_triangle_free
+#print axioms Erdos23.loc6_stored_flags_canonical
+#print axioms Erdos23.loc6_stored_root_rows_valid
+#print axioms Erdos23.loc6_stored_flags_exhaust_canonical_triangle_free
+#print axioms Erdos23.loc6_empty_root_count_table_dimensions
+#print axioms Erdos23.loc6_empty_root_count_table_exact
+#print axioms Erdos23.loc6_empty_root_count_total
+#print axioms Erdos23.loc6_four_empty_root_empty_graph_counts
+#print axioms Erdos23.loc6_four_empty_root_empty_graph_row_exact
+#print axioms Erdos23.loc6_four_empty_root_stored_00_exact
+#print axioms Erdos23.loc6_four_empty_root_graph1_00_exact
+#print axioms Erdos23.loc6_four_empty_root_graph1_row0_exact
+#print axioms Erdos23.loc6_four_empty_root_graph1_row1_exact
+#print axioms Erdos23.loc6_four_empty_root_graph1_row2_exact
+#print axioms Erdos23.loc6_four_empty_root_graph1_row3_exact
+#print axioms Erdos23.loc6_four_empty_root_graph1_row4_exact
+#print axioms Erdos23.loc6_four_empty_root_graph1_row5_exact
+#print axioms Erdos23.loc6_four_empty_root_graph1_row6_exact
+#print axioms Erdos23.loc6_four_empty_root_graph1_row7_exact
+#print axioms Erdos23.loc6_four_empty_root_graph1_flag_mask_singleton
+#print axioms Erdos23.loc6_four_empty_root_graph1_one_extension_mask_zero
+#print axioms Erdos23.loc6_four_empty_root_graph1_80_exact
+#print axioms Erdos23.loc6_four_empty_root_graph1_row8_other_zero
+#print axioms Erdos23.loc6_four_empty_root_graph1_stored_row8_exact
+#print axioms Erdos23.loc6_four_empty_root_graph1_row8_exact
+#print axioms Erdos23.loc6_four_empty_root_graph1_rows9_15_zero
+#print axioms Erdos23.loc6_four_empty_root_graph1_stored_rows9_15_zero
+#print axioms Erdos23.loc6_four_empty_root_graph1_rows9_15_exact
+#print axioms Erdos23.loc6_four_empty_root_permutation_mass_graph1
+#print axioms Erdos23.loc6_four_empty_root_table_mass_graph1
+#print axioms Erdos23.loc6_four_empty_root_graph1_mass_matches_table
+#print axioms Erdos23.loc6_four_empty_root_graph2_permutation_mass
+#print axioms Erdos23.loc6_four_empty_root_graph2_independent_fourset_count
+#print axioms Erdos23.loc6_four_empty_root_graph2_matrix_mass_exact
+#print axioms Erdos23.loc6_four_empty_root_graph2_masks_classified
+#print axioms Erdos23.loc6_four_empty_root_graph2_matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph3_independent_fourset_count
+#print axioms Erdos23.loc6_four_empty_root_graph3_permutation_mass
+#print axioms Erdos23.loc6_four_empty_root_graph3_table_mass
+#print axioms Erdos23.loc6_four_empty_root_graph3_matrix_mass_exact
+#print axioms Erdos23.loc6_four_empty_root_graph3_masks_classified
+#print axioms Erdos23.loc6_four_empty_root_graph3_matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph4_independent_fourset_count
+#print axioms Erdos23.loc6_four_empty_root_graph4_permutation_mass
+#print axioms Erdos23.loc6_four_empty_root_graph4_table_mass
+#print axioms Erdos23.loc6_four_empty_root_graph4_matrix_mass_exact
+#print axioms Erdos23.loc6_four_empty_root_graph4_masks_classified
+#print axioms Erdos23.loc6_four_empty_root_graph4_matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph5_independent_fourset_count
+#print axioms Erdos23.loc6_four_empty_root_graph5_permutation_mass
+#print axioms Erdos23.loc6_four_empty_root_graph5_table_mass
+#print axioms Erdos23.loc6_four_empty_root_graph5_matrix_mass_exact
+#print axioms Erdos23.loc6_four_empty_root_graph5_masks_classified
+#print axioms Erdos23.loc6_four_empty_root_graph5_matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph6_independent_fourset_count
+#print axioms Erdos23.loc6_four_empty_root_graph6_permutation_mass
+#print axioms Erdos23.loc6_four_empty_root_graph6_table_mass
+#print axioms Erdos23.loc6_four_empty_root_graph6_matrix_mass_exact
+#print axioms Erdos23.loc6_four_empty_root_graph6_masks_classified
+#print axioms Erdos23.loc6Graph6EntryCountReindex
+#print axioms Erdos23.loc6Graph6EntryCount_eq_base
+#print axioms Erdos23.loc6Graph6Mass_eq_12_mul_base
+#print axioms Erdos23.loc6Graph6BaseEntry_eq_16
+#print axioms Erdos23.loc6Graph6Table_eq_if_16
+#print axioms Erdos23.loc6Graph6Matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph7_matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph8_matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph9_matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph10_matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph11_matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph12_matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph13_matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph14_matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph15_matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph16_matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph17_matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph18_matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph19_matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph20_matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph21_matrix_exact
+#print axioms Erdos23.loc6_four_empty_root_graph22_matrix_exact
+#print axioms Erdos23.loc6_four_root_flag_mask_lt_16
+#print axioms Erdos23.loc6_four_set_card
+#print axioms Erdos23.loc6_root_image_of_four_card
+#print axioms Erdos23.loc6_empty_root_image_independent
+#print axioms Erdos23.loc6_no_independent_four_after_22
+#print axioms Erdos23.loc6_four_empty_root_each_permutation_counted_once
+#print axioms Erdos23.loc6_four_empty_root_matrix_sum_eq_permutation_mass
+#print axioms Erdos23.loc6_four_empty_root_impossible_after_22
+#print axioms Erdos23.loc6_four_empty_root_zero_rows
+#print axioms Erdos23.loc6_four_empty_root_stored_zero_rows
+#print axioms Erdos23.loc6_four_empty_root_all_zero_rows_exact
+#print axioms Erdos23.loc6_slot_bijective
+#print axioms Erdos23.iid_comap_trianglefree
+#print axioms Erdos23.iid_tuple_normalized
+#print axioms Erdos23.loc6_split
+#print axioms Erdos23.loc6_root_mass_nonneg
+#print axioms Erdos23.loc6_shift_row_expansion
+#print axioms Erdos23.loc6_shift_expectation
+#print axioms Erdos23.loc6_exact_mixed
+#print axioms Erdos23.loc6_exact_expectation
+#print axioms Erdos23.loc6_exact_expected_nonneg
+#print axioms Erdos23.flag_pair_iso
+#print axioms Erdos23.iid_reindex_graph
+#print axioms Erdos23.iid_flag_pair_square
+#print axioms Erdos23.iid_flag_average_nonneg
+#print axioms Erdos23.loc6_type_transfer
+#print axioms Erdos23.loc6_localized_expectation
+#print axioms Erdos23.loc6_localized_score_nonneg
+#print axioms Erdos23.flag_pair_quadratic
+#print axioms Erdos23.loc6_exact_quadratic_nonneg
+#print axioms Erdos23.maximum_cut_bin_dominance
+#print axioms Erdos23.level_far_pair_cap
+#print axioms Erdos23.level_partition_card
+#print axioms Erdos23.five_class_budget
+#print axioms Erdos23.maximum_cut_far_bound
+#print axioms Erdos23.cycle8_no_scalar_levels_for_both_opposite_pairs
+#print axioms Erdos23.exists_bipartizing_deletion_of_levels
+#print axioms Erdos23.wagner_triangle_free
+#print axioms Erdos23.wagner_maximum_cut
+#print axioms Erdos23.wagner_no_common_levels
+#print axioms Erdos23.radius_two_mass_bound
+#print axioms Erdos23.radius_two_load_bound
+#print axioms Erdos23.radius_two_weighted_lpq
+#print axioms Erdos23.tripod_integer_obstruction
+#print axioms Erdos23.tripod_fractional_certificate
+#print axioms Erdos23.exists_bipartizing_deletion_of_branch_cuts
+#print axioms Erdos23.outer_shared_capacity
+#print axioms Erdos23.twin_center_bound
+#print axioms Erdos23.BranchSide.bounds
+#print axioms Erdos23.diameter_five_tree_load_bound
+#print axioms Erdos23.radial_outer
+#print axioms Erdos23.radial_load_bound
+#print axioms Erdos23.mixed_radial_budget
+#print axioms Erdos23.radial_tangent
+#print axioms Erdos23.mixed_radial_load_bound
+#print axioms Erdos23.shift_mixed_budget
+#print axioms Erdos23.consecutive_depth_load_bound
+#print axioms Erdos23.k7_ordered_root_sample_count
+#print axioms Erdos23.k8_ordered_deletion_pair_sample_count
+#print axioms Erdos23.finite_event_weighted_cost_lower_bound
+#print axioms Erdos23.finite_maximum_cut_root_row_sound
+#print axioms Erdos23.finite_maximum_cut_root_density_row_sound
+#print axioms Erdos23.loc6_shared_block0_root0_counts_match
+#print axioms Erdos23.loc6_shared_block0_root1_counts_match
+#print axioms Erdos23.loc6_shared_block0_root2_counts_match
+#print axioms Erdos23.loc6_shared_block0_root3_counts_match
+#print axioms Erdos23.loc6_shared_block0_root4_counts_match
+#print axioms Erdos23.loc6_shared_block0_root5_counts_match
+#print axioms Erdos23.loc6_shared_block0_root6_counts_match
+#print axioms Erdos23.loc6_shared_block0_root7_counts_match
+#print axioms Erdos23.loc6_shared_block0_root8_counts_match
+#print axioms Erdos23.loc6_shared_block0_root9_counts_match
+#print axioms Erdos23.loc6_shared_block0_root10_counts_match
+#print axioms Erdos23.loc6_shared_block0_root11_counts_match
+#print axioms Erdos23.loc6_shared_block0_root12_counts_match
+#print axioms Erdos23.loc6_shared_block0_root13_counts_match
+#print axioms Erdos23.loc6_shared_block0_root14_counts_match
+#print axioms Erdos23.loc6_shared_block0_root15_counts_match
+#print axioms Erdos23.loc6_shared_block0_root16_counts_match
+#print axioms Erdos23.loc6_shared_block0_root17_counts_match
+#print axioms Erdos23.loc6_shared_block0_root18_counts_match
+#print axioms Erdos23.loc6_shared_block0_root19_counts_match
+#print axioms Erdos23.loc6_shared_block0_root20_counts_match
+#print axioms Erdos23.loc6_shared_block0_root21_counts_match
+#print axioms Erdos23.loc6_shared_block0_root22_counts_match
+#print axioms Erdos23.loc6_shared_block0_root23_counts_match
+#print axioms Erdos23.loc6_shared_block0_root24_counts_match
+#print axioms Erdos23.loc6_shared_block0_root25_counts_match
+#print axioms Erdos23.loc6_shared_block0_root26_counts_match
+#print axioms Erdos23.loc6_shared_block0_root27_counts_match
+#print axioms Erdos23.loc6_shared_block0_root28_counts_match
+#print axioms Erdos23.loc6_shared_block0_root29_counts_match
+#print axioms Erdos23.loc6_shared_block0_root30_counts_match
+#print axioms Erdos23.loc6_shared_block0_root31_counts_match
+#print axioms Erdos23.loc6_shared_block0_root32_counts_match
+#print axioms Erdos23.loc6_shared_block0_root33_counts_match
+#print axioms Erdos23.loc6_shared_block0_root34_counts_match
+#print axioms Erdos23.loc6_shared_block0_root35_counts_match
+#print axioms Erdos23.loc6_shared_block0_root36_counts_match
+#print axioms Erdos23.loc6_shared_block0_root37_counts_match
+#print axioms Erdos23.loc6_block1_root0_matrix_exact
+#print axioms Erdos23.loc6_block1_root1_matrix_exact
+#print axioms Erdos23.loc6_block1_root2_matrix_exact
+#print axioms Erdos23.loc6_block1_root3_matrix_exact
+#print axioms Erdos23.loc6_block1_root4_matrix_exact
+#print axioms Erdos23.loc6_block1_root5_matrix_exact
+#print axioms Erdos23.loc6_block1_root6_matrix_exact
+#print axioms Erdos23.loc6_block1_root7_matrix_exact
+#print axioms Erdos23.loc6_block1_root8_matrix_exact
+#print axioms Erdos23.loc6_block1_root9_matrix_exact
+#print axioms Erdos23.loc6_block1_root10_matrix_exact
+#print axioms Erdos23.loc6_block1_root11_matrix_exact
+#print axioms Erdos23.loc6_block1_root12_matrix_exact
+#print axioms Erdos23.loc6_block1_root13_matrix_exact
+#print axioms Erdos23.loc6_block1_root14_matrix_exact
+#print axioms Erdos23.loc6_block1_root15_matrix_exact
+#print axioms Erdos23.loc6_block1_root16_matrix_exact
+#print axioms Erdos23.loc6_block1_root17_matrix_exact
+#print axioms Erdos23.loc6_block1_root18_matrix_exact
+#print axioms Erdos23.loc6_block1_root19_matrix_exact
+#print axioms Erdos23.loc6_block1_root20_matrix_exact
+#print axioms Erdos23.loc6_block1_root21_matrix_exact
+#print axioms Erdos23.loc6_block1_root22_matrix_exact
+#print axioms Erdos23.loc6_block1_root23_matrix_exact
+#print axioms Erdos23.loc6_block1_root24_matrix_exact
+#print axioms Erdos23.loc6_block1_root25_matrix_exact
+#print axioms Erdos23.loc6_block1_root26_matrix_exact
+#print axioms Erdos23.loc6_block1_root27_matrix_exact
+#print axioms Erdos23.loc6_block1_root28_matrix_exact
+#print axioms Erdos23.loc6_block1_root29_matrix_exact
+#print axioms Erdos23.loc6_block1_root30_matrix_exact
+#print axioms Erdos23.loc6_block1_root31_matrix_exact
+#print axioms Erdos23.loc6_block1_root32_matrix_exact
+#print axioms Erdos23.loc6_block1_root33_matrix_exact
+#print axioms Erdos23.loc6_block1_root34_matrix_exact
+#print axioms Erdos23.loc6_block1_root35_matrix_exact
+#print axioms Erdos23.loc6_block1_root36_matrix_exact
+#print axioms Erdos23.loc6_block1_root37_matrix_exact
+#print axioms Erdos23.loc6_block2_root0_matrix_exact
+#print axioms Erdos23.loc6_block2_root1_matrix_exact
+#print axioms Erdos23.loc6_block2_root2_matrix_exact
+#print axioms Erdos23.loc6_block2_root3_matrix_exact
+#print axioms Erdos23.loc6_block2_root4_matrix_exact
+#print axioms Erdos23.loc6_block2_root5_matrix_exact
+#print axioms Erdos23.loc6_block2_root6_matrix_exact
+#print axioms Erdos23.loc6_block2_root7_matrix_exact
+#print axioms Erdos23.loc6_block2_root8_matrix_exact
+#print axioms Erdos23.loc6_block2_root9_matrix_exact
+#print axioms Erdos23.loc6_block2_root10_matrix_exact
+#print axioms Erdos23.loc6_block2_root11_matrix_exact
+#print axioms Erdos23.loc6_block2_root12_matrix_exact
+#print axioms Erdos23.loc6_block2_root13_matrix_exact
+#print axioms Erdos23.loc6_block2_root14_matrix_exact
+#print axioms Erdos23.loc6_block2_root15_matrix_exact
+#print axioms Erdos23.loc6_block2_root16_matrix_exact
+#print axioms Erdos23.loc6_block2_root17_matrix_exact
+#print axioms Erdos23.loc6_block2_root18_matrix_exact
+#print axioms Erdos23.loc6_block2_root19_matrix_exact
+#print axioms Erdos23.loc6_block2_root20_matrix_exact
+#print axioms Erdos23.loc6_block2_root21_matrix_exact
+#print axioms Erdos23.loc6_block2_root22_matrix_exact
+#print axioms Erdos23.loc6_block2_root23_matrix_exact
+#print axioms Erdos23.loc6_block2_root24_matrix_exact
+#print axioms Erdos23.loc6_block2_root25_matrix_exact
+#print axioms Erdos23.loc6_block2_root26_matrix_exact
+#print axioms Erdos23.loc6_block2_root27_matrix_exact
+#print axioms Erdos23.loc6_block2_root28_matrix_exact
+#print axioms Erdos23.loc6_block2_root29_matrix_exact
+#print axioms Erdos23.loc6_block2_root30_matrix_exact
+#print axioms Erdos23.loc6_block2_root31_matrix_exact
+#print axioms Erdos23.loc6_block2_root32_matrix_exact
+#print axioms Erdos23.loc6_block2_root33_matrix_exact
+#print axioms Erdos23.loc6_block2_root34_matrix_exact
+#print axioms Erdos23.loc6_block2_root35_matrix_exact
+#print axioms Erdos23.loc6_block2_root36_matrix_exact
+#print axioms Erdos23.loc6_block2_root37_matrix_exact
+#print axioms Erdos23.loc6_block3_root0_matrix_exact
+#print axioms Erdos23.loc6_block3_root1_matrix_exact
+#print axioms Erdos23.loc6_block3_root2_matrix_exact
+#print axioms Erdos23.loc6_block3_root3_matrix_exact
+#print axioms Erdos23.loc6_block3_root4_matrix_exact
+#print axioms Erdos23.loc6_block3_root5_matrix_exact
+#print axioms Erdos23.loc6_block3_root6_matrix_exact
+#print axioms Erdos23.loc6_block3_root7_matrix_exact
+#print axioms Erdos23.loc6_block3_root8_matrix_exact
+#print axioms Erdos23.loc6_block3_root9_matrix_exact
+#print axioms Erdos23.loc6_block3_root10_matrix_exact
+#print axioms Erdos23.loc6_block3_root11_matrix_exact
+#print axioms Erdos23.loc6_block3_root12_matrix_exact
+#print axioms Erdos23.loc6_block3_root13_matrix_exact
+#print axioms Erdos23.loc6_block3_root14_matrix_exact
+#print axioms Erdos23.loc6_block3_root15_matrix_exact
+#print axioms Erdos23.loc6_block3_root16_matrix_exact
+#print axioms Erdos23.loc6_block3_root17_matrix_exact
+#print axioms Erdos23.loc6_block3_root18_matrix_exact
+#print axioms Erdos23.loc6_block3_root19_matrix_exact
+#print axioms Erdos23.loc6_block3_root20_matrix_exact
+#print axioms Erdos23.loc6_block3_root21_matrix_exact
+#print axioms Erdos23.loc6_block3_root22_matrix_exact
+#print axioms Erdos23.loc6_block3_root23_matrix_exact
+#print axioms Erdos23.loc6_block3_root24_matrix_exact
+#print axioms Erdos23.loc6_block3_root25_matrix_exact
+#print axioms Erdos23.loc6_block3_root26_matrix_exact
+#print axioms Erdos23.loc6_block3_root27_matrix_exact
+#print axioms Erdos23.loc6_block3_root28_matrix_exact
+#print axioms Erdos23.loc6_block3_root29_matrix_exact
+#print axioms Erdos23.loc6_block3_root30_matrix_exact
+#print axioms Erdos23.loc6_block3_root31_matrix_exact
+#print axioms Erdos23.loc6_block3_root32_matrix_exact
+#print axioms Erdos23.loc6_block3_root33_matrix_exact
+#print axioms Erdos23.loc6_block3_root34_matrix_exact
+#print axioms Erdos23.loc6_block3_root35_matrix_exact
+#print axioms Erdos23.loc6_block3_root36_matrix_exact
+#print axioms Erdos23.loc6_block3_root37_matrix_exact
+#print axioms Erdos23.loc6_block4_root0_matrix_exact
+#print axioms Erdos23.loc6_block4_root1_matrix_exact
+#print axioms Erdos23.loc6_block4_root2_matrix_exact
+#print axioms Erdos23.loc6_block4_root3_matrix_exact
+#print axioms Erdos23.loc6_block4_root4_matrix_exact
+#print axioms Erdos23.loc6_block4_root5_matrix_exact
+#print axioms Erdos23.loc6_block4_root6_matrix_exact
+#print axioms Erdos23.loc6_block4_root7_matrix_exact
+#print axioms Erdos23.loc6_block4_root8_matrix_exact
+#print axioms Erdos23.loc6_block4_root9_matrix_exact
+#print axioms Erdos23.loc6_block4_root10_matrix_exact
+#print axioms Erdos23.loc6_block4_root11_matrix_exact
+#print axioms Erdos23.loc6_block4_root12_matrix_exact
+#print axioms Erdos23.loc6_block4_root13_matrix_exact
+#print axioms Erdos23.loc6_block4_root14_matrix_exact
+#print axioms Erdos23.loc6_block4_root15_matrix_exact
+#print axioms Erdos23.loc6_block4_root16_matrix_exact
+#print axioms Erdos23.loc6_block4_root17_matrix_exact
+#print axioms Erdos23.loc6_block4_root18_matrix_exact
+#print axioms Erdos23.loc6_block4_root19_matrix_exact
+#print axioms Erdos23.loc6_block4_root20_matrix_exact
+#print axioms Erdos23.loc6_block4_root21_matrix_exact
+#print axioms Erdos23.loc6_block4_root22_matrix_exact
+#print axioms Erdos23.loc6_block4_root23_matrix_exact
+#print axioms Erdos23.loc6_block4_root24_matrix_exact
+#print axioms Erdos23.loc6_block4_root25_matrix_exact
+#print axioms Erdos23.loc6_block4_root26_matrix_exact
+#print axioms Erdos23.loc6_block4_root27_matrix_exact
+#print axioms Erdos23.loc6_block4_root28_matrix_exact
+#print axioms Erdos23.loc6_block4_root29_matrix_exact
+#print axioms Erdos23.loc6_block4_root30_matrix_exact
+#print axioms Erdos23.loc6_block4_root31_matrix_exact
+#print axioms Erdos23.loc6_block4_root32_matrix_exact
+#print axioms Erdos23.loc6_block4_root33_matrix_exact
+#print axioms Erdos23.loc6_block4_root34_matrix_exact
+#print axioms Erdos23.loc6_block4_root35_matrix_exact
+#print axioms Erdos23.loc6_block4_root36_matrix_exact
+#print axioms Erdos23.loc6_block4_root37_matrix_exact
+#print axioms Erdos23.loc6_block5_root0_matrix_exact
+#print axioms Erdos23.loc6_block5_root1_matrix_exact
+#print axioms Erdos23.loc6_block5_root2_matrix_exact
+#print axioms Erdos23.loc6_block5_root3_matrix_exact
+#print axioms Erdos23.loc6_block5_root4_matrix_exact
+#print axioms Erdos23.loc6_block5_root5_matrix_exact
+#print axioms Erdos23.loc6_block5_root6_matrix_exact
+#print axioms Erdos23.loc6_block5_root7_matrix_exact
+#print axioms Erdos23.loc6_block5_root8_matrix_exact
+#print axioms Erdos23.loc6_block5_root9_matrix_exact
+#print axioms Erdos23.loc6_block5_root10_matrix_exact
+#print axioms Erdos23.loc6_block5_root11_matrix_exact
+#print axioms Erdos23.loc6_block5_root12_matrix_exact
+#print axioms Erdos23.loc6_block5_root13_matrix_exact
+#print axioms Erdos23.loc6_block5_root14_matrix_exact
+#print axioms Erdos23.loc6_block5_root15_matrix_exact
+#print axioms Erdos23.loc6_block5_root16_matrix_exact
+#print axioms Erdos23.loc6_block5_root17_matrix_exact
+#print axioms Erdos23.loc6_block5_root18_matrix_exact
+#print axioms Erdos23.loc6_block5_root19_matrix_exact
+#print axioms Erdos23.loc6_block5_root20_matrix_exact
+#print axioms Erdos23.loc6_block5_root21_matrix_exact
+#print axioms Erdos23.loc6_block5_root22_matrix_exact
+#print axioms Erdos23.loc6_block5_root23_matrix_exact
+#print axioms Erdos23.loc6_block5_root24_matrix_exact
+#print axioms Erdos23.loc6_block5_root25_matrix_exact
+#print axioms Erdos23.loc6_block5_root26_matrix_exact
+#print axioms Erdos23.loc6_block5_root27_matrix_exact
+#print axioms Erdos23.loc6_block5_root28_matrix_exact
+#print axioms Erdos23.loc6_block5_root29_matrix_exact
+#print axioms Erdos23.loc6_block5_root30_matrix_exact
+#print axioms Erdos23.loc6_block5_root31_matrix_exact
+#print axioms Erdos23.loc6_block5_root32_matrix_exact
+#print axioms Erdos23.loc6_block5_root33_matrix_exact
+#print axioms Erdos23.loc6_block5_root34_matrix_exact
+#print axioms Erdos23.loc6_block5_root35_matrix_exact
+#print axioms Erdos23.loc6_block5_root36_matrix_exact
+#print axioms Erdos23.loc6_block5_root37_matrix_exact
+#print axioms Erdos23.loc6_block6_root0_matrix_exact
+#print axioms Erdos23.loc6_block6_root1_matrix_exact
+#print axioms Erdos23.loc6_block6_root2_matrix_exact
+#print axioms Erdos23.loc6_block6_root3_matrix_exact
+#print axioms Erdos23.loc6_block6_root4_matrix_exact
+#print axioms Erdos23.loc6_block6_root5_matrix_exact
+#print axioms Erdos23.loc6_block6_root6_matrix_exact
+#print axioms Erdos23.loc6_block6_root7_matrix_exact
+#print axioms Erdos23.loc6_block6_root8_matrix_exact
+#print axioms Erdos23.loc6_block6_root9_matrix_exact
+#print axioms Erdos23.loc6_block6_root10_matrix_exact
+#print axioms Erdos23.loc6_block6_root11_matrix_exact
+#print axioms Erdos23.loc6_block6_root12_matrix_exact
+#print axioms Erdos23.loc6_block6_root13_matrix_exact
+#print axioms Erdos23.loc6_block6_root14_matrix_exact
+#print axioms Erdos23.loc6_block6_root15_matrix_exact
+#print axioms Erdos23.loc6_block6_root16_matrix_exact
+#print axioms Erdos23.loc6_block6_root17_matrix_exact
+#print axioms Erdos23.loc6_block6_root18_matrix_exact
+#print axioms Erdos23.loc6_block6_root19_matrix_exact
+#print axioms Erdos23.loc6_block6_root20_matrix_exact
+#print axioms Erdos23.loc6_block6_root21_matrix_exact
+#print axioms Erdos23.loc6_block6_root22_matrix_exact
+#print axioms Erdos23.loc6_block6_root23_matrix_exact
+#print axioms Erdos23.loc6_block6_root24_matrix_exact
+#print axioms Erdos23.loc6_block6_root25_matrix_exact
+#print axioms Erdos23.loc6_block6_root26_matrix_exact
+#print axioms Erdos23.loc6_block6_root27_matrix_exact
+#print axioms Erdos23.loc6_block6_root28_matrix_exact
+#print axioms Erdos23.loc6_block6_root29_matrix_exact
+#print axioms Erdos23.loc6_block6_root30_matrix_exact
+#print axioms Erdos23.loc6_block6_root31_matrix_exact
+#print axioms Erdos23.loc6_block6_root32_matrix_exact
+#print axioms Erdos23.loc6_block6_root33_matrix_exact
+#print axioms Erdos23.loc6_block6_root34_matrix_exact
+#print axioms Erdos23.loc6_block6_root35_matrix_exact
+#print axioms Erdos23.loc6_block6_root36_matrix_exact
+#print axioms Erdos23.loc6_block6_root37_matrix_exact
+#print axioms Erdos23.loc6_block7_root0_matrix_exact
+#print axioms Erdos23.loc6_block7_root1_matrix_exact
+#print axioms Erdos23.loc6_block7_root2_matrix_exact
+#print axioms Erdos23.loc6_block7_root3_matrix_exact
+#print axioms Erdos23.loc6_block7_root4_matrix_exact
+#print axioms Erdos23.loc6_block7_root5_matrix_exact
+#print axioms Erdos23.loc6_block7_root6_matrix_exact
+#print axioms Erdos23.loc6_block7_root7_matrix_exact
+#print axioms Erdos23.loc6_block7_root8_matrix_exact
+#print axioms Erdos23.loc6_block7_root9_matrix_exact
+#print axioms Erdos23.loc6_block7_root10_matrix_exact
+#print axioms Erdos23.loc6_block7_root11_matrix_exact
+#print axioms Erdos23.loc6_block7_root12_matrix_exact
+#print axioms Erdos23.loc6_block7_root13_matrix_exact
+#print axioms Erdos23.loc6_block7_root14_matrix_exact
+#print axioms Erdos23.loc6_block7_root15_matrix_exact
+#print axioms Erdos23.loc6_block7_root16_matrix_exact
+#print axioms Erdos23.loc6_block7_root17_matrix_exact
+#print axioms Erdos23.loc6_block7_root18_matrix_exact
+#print axioms Erdos23.loc6_block7_root19_matrix_exact
+#print axioms Erdos23.loc6_block7_root20_matrix_exact
+#print axioms Erdos23.loc6_block7_root21_matrix_exact
+#print axioms Erdos23.loc6_block7_root22_matrix_exact
+#print axioms Erdos23.loc6_block7_root23_matrix_exact
+#print axioms Erdos23.loc6_block7_root24_matrix_exact
+#print axioms Erdos23.loc6_block7_root25_matrix_exact
+#print axioms Erdos23.loc6_block7_root26_matrix_exact
+#print axioms Erdos23.loc6_block7_root27_matrix_exact
+#print axioms Erdos23.loc6_block7_root28_matrix_exact
+#print axioms Erdos23.loc6_block7_root29_matrix_exact
+#print axioms Erdos23.loc6_block7_root30_matrix_exact
+#print axioms Erdos23.loc6_block7_root31_matrix_exact
+#print axioms Erdos23.loc6_block7_root32_matrix_exact
+#print axioms Erdos23.loc6_block7_root33_matrix_exact
+#print axioms Erdos23.loc6_block7_root34_matrix_exact
+#print axioms Erdos23.loc6_block7_root35_matrix_exact
+#print axioms Erdos23.loc6_block7_root36_matrix_exact
+#print axioms Erdos23.loc6_block7_root37_matrix_exact
+#print axioms Erdos23.loc6_block8_root0_matrix_exact
+#print axioms Erdos23.loc6_block8_root1_matrix_exact
+#print axioms Erdos23.loc6_block8_root2_matrix_exact
+#print axioms Erdos23.loc6_block8_root3_matrix_exact
+#print axioms Erdos23.loc6_block8_root4_matrix_exact
+#print axioms Erdos23.loc6_block8_root5_matrix_exact
+#print axioms Erdos23.loc6_block8_root6_matrix_exact
+#print axioms Erdos23.loc6_block8_root7_matrix_exact
+#print axioms Erdos23.loc6_block8_root8_matrix_exact
+#print axioms Erdos23.loc6_block8_root9_matrix_exact
+#print axioms Erdos23.loc6_block8_root10_matrix_exact
+#print axioms Erdos23.loc6_block8_root11_matrix_exact
+#print axioms Erdos23.loc6_block8_root12_matrix_exact
+#print axioms Erdos23.loc6_block8_root13_matrix_exact
+#print axioms Erdos23.loc6_block8_root14_matrix_exact
+#print axioms Erdos23.loc6_block8_root15_matrix_exact
+#print axioms Erdos23.loc6_block8_root16_matrix_exact
+#print axioms Erdos23.loc6_block8_root17_matrix_exact
+#print axioms Erdos23.loc6_block8_root18_matrix_exact
+#print axioms Erdos23.loc6_block8_root19_matrix_exact
+#print axioms Erdos23.loc6_block8_root20_matrix_exact
+#print axioms Erdos23.loc6_block8_root21_matrix_exact
+#print axioms Erdos23.loc6_block8_root22_matrix_exact
+#print axioms Erdos23.loc6_block8_root23_matrix_exact
+#print axioms Erdos23.loc6_block8_root24_matrix_exact
+#print axioms Erdos23.loc6_block8_root25_matrix_exact
+#print axioms Erdos23.loc6_block8_root26_matrix_exact
+#print axioms Erdos23.loc6_block8_root27_matrix_exact
+#print axioms Erdos23.loc6_block8_root28_matrix_exact
+#print axioms Erdos23.loc6_block8_root29_matrix_exact
+#print axioms Erdos23.loc6_block8_root30_matrix_exact
+#print axioms Erdos23.loc6_block8_root31_matrix_exact
+#print axioms Erdos23.loc6_block8_root32_matrix_exact
+#print axioms Erdos23.loc6_block8_root33_matrix_exact
+#print axioms Erdos23.loc6_block8_root34_matrix_exact
+#print axioms Erdos23.loc6_block8_root35_matrix_exact
+#print axioms Erdos23.loc6_block8_root36_matrix_exact
+#print axioms Erdos23.loc6_block8_root37_matrix_exact
+#print axioms Erdos23.lpqAtlasCertificate00_valid
+#print axioms Erdos23.lpqAtlasCertificate01_valid
+#print axioms Erdos23.lpqAtlasCertificate02_valid
+#print axioms Erdos23.lpqAtlasCertificate03_valid
+#print axioms Erdos23.lpqAtlasCertificate04_valid
+#print axioms Erdos23.lpqAtlasCertificate05_valid
+#print axioms Erdos23.lpqAtlasCertificate06_valid
+#print axioms Erdos23.lpqAtlasCertificate07_valid
+#print axioms Erdos23.lpqAtlasCertificate08_valid
+#print axioms Erdos23.lpqAtlasCertificate09_valid
+#print axioms Erdos23.lpqAtlasCertificate10_valid
+#print axioms Erdos23.lpqAtlasCertificate11_valid
+#print axioms Erdos23.lpqAtlasCertificate12_valid
+#print axioms Erdos23.lpqAtlasCertificate13_valid
+#print axioms Erdos23.lpqAtlasCertificate14_valid
+#print axioms Erdos23.lpqAtlasCertificate15_valid
+#print axioms Erdos23.lpqAtlasCertificate16_valid
+#print axioms Erdos23.lpqAtlasCertificate17_valid
+#print axioms Erdos23.lpqAtlasCertificate18_valid
+#print axioms Erdos23.lpqAtlasCertificate19_valid
+#print axioms Erdos23.lpqAtlasCertificate20_valid
+#print axioms Erdos23.lpqAtlasCertificate21_valid
+#print axioms Erdos23.lpqAtlasCertificate22_valid
+#print axioms Erdos23.lpqAtlasCertificate23_valid
+#print axioms Erdos23.lpqAtlasCertificate24_valid
+#print axioms Erdos23.lpqAtlasCertificate25_valid
+#print axioms Erdos23.lpqAtlasCertificate26_valid
+#print axioms Erdos23.lpqAtlasCertificate27_valid
+#print axioms Erdos23.lpqAtlasCertificate28_valid
+#print axioms Erdos23.lpqAtlasCertificate29_valid
+#print axioms Erdos23.lpqAtlasCertificate30_valid
+#print axioms Erdos23.lpqAtlasCertificate31_valid
+#print axioms Erdos23.lpqAtlasCertificate32_valid
+#print axioms Erdos23.lpqAtlasCertificate33_valid
+#print axioms Erdos23.lpqAtlasCertificate34_valid
+#print axioms Erdos23.lpqAtlasCertificate35_valid
+#print axioms Erdos23.lpqAtlasCertificate36_valid
+#print axioms Erdos23.lpqAtlasCertificate37_valid
+#print axioms Erdos23.lpqAtlasCertificate38_valid
+#print axioms Erdos23.lpqAtlasCertificate39_valid
+#print axioms Erdos23.lpqAtlasCertificate40_valid
+#print axioms Erdos23.lpqAtlasCertificate41_valid
+#print axioms Erdos23.lpqAtlasCertificate42_valid
+#print axioms Erdos23.lpqAtlasCertificate43_valid
+#print axioms Erdos23.lpqAtlasCertificate44_valid
+#print axioms Erdos23.lpqAtlasCertificate45_valid
+#print axioms Erdos23.lpqAtlasCertificate46_valid
+#print axioms Erdos23.lpqAtlasCertificate47_valid
+#print axioms Erdos23.lpqAtlasCertificate48_valid
+#print axioms Erdos23.lpqAtlasCertificate49_valid
+#print axioms Erdos23.lpqAtlasCertificate50_valid
+#print axioms Erdos23.lpqAtlasCertificate51_valid
+#print axioms Erdos23.lpqAtlasCertificate52_valid
+#print axioms Erdos23.lpqAtlasCertificate53_valid
+#print axioms Erdos23.lpqAtlasCertificate54_valid
+#print axioms Erdos23.lpqAtlasCertificate55_valid
+#print axioms Erdos23.lpqAtlasCertificate56_valid
+#print axioms Erdos23.lpqAtlasCertificate57_valid
+#print axioms Erdos23.lpqAtlasCertificate58_valid
+#print axioms Erdos23.lpqAtlasCertificate59_valid
+#print axioms Erdos23.lpqAtlasCertificate60_valid
+#print axioms Erdos23.lpqAtlasCertificate61_valid
+#print axioms Erdos23.lpqAtlasCertificate62_valid
+#print axioms Erdos23.lpqAtlasCertificate63_valid
+#print axioms Erdos23.lpqAtlasCertificate64_valid
+#print axioms Erdos23.lpqAtlasCertificate65_valid
+#print axioms Erdos23.lpqAtlasCertificate66_valid
+#print axioms Erdos23.lpqAtlasCertificate67_valid
+#print axioms Erdos23.lpqAtlasCertificate68_valid
+#print axioms Erdos23.lpqAtlasCertificate69_valid
+#print axioms Erdos23.lpqAtlasCertificate70_valid
+#print axioms Erdos23.lpqAtlasCertificate71_valid
+#print axioms Erdos23.lpqSparseWalk_snoc
+#print axioms Erdos23.lpqSparseWalk_label_le_length
+#print axioms Erdos23.lpqSparseWalk_exists_at_label
+#print axioms Erdos23.lpqSparseWalk_parent_labels_are_shortest
+#print axioms Erdos23.lpqSparseAdjacent_iff_mem
+#print axioms Erdos23.lpqSparseExpectedDemands_mem
+#print axioms Erdos23.mem_directedEdges_iff
+#print axioms Erdos23.exists_pullback_cut_weighted_bound
+#print axioms Erdos23.fiveCycle_edge_uncut_once
+#print axioms Erdos23.exists_fiveCycle_pullback_cut
+#print axioms Erdos23.exists_fiveCycle_graph_cut
+#print axioms Erdos23.directedEdges_card
+#print axioms Erdos23.exists_fiveCycle_graph_cut_undirected
+#print axioms Erdos23.five_cycle_small_adjacent_product
+#print axioms Erdos23.fiveCycle_uncut_colors
+#print axioms Erdos23.fiveCycle_fiber_card_sum
+#print axioms Erdos23.fiveCycle_uncut_count_le_fibers
+#print axioms Erdos23.exists_fiveCycle_graph_cut_n_sq
+#print axioms Erdos23.exists_fiveCycle_bipartizing_deletion
+#print axioms Erdos23.myc5_triangle_free
+#print axioms Erdos23.myc5_no_three_coloring
+#print axioms Erdos23.myc5_no_five_cycle_map
+#print axioms Erdos23.myc5_uncut_count
+#print axioms Erdos23.fiveCycleMass_nonneg
+#print axioms Erdos23.fiveCycleMass_sum
+#print axioms Erdos23.exists_small_fiveCycleMass_pair
+#print axioms Erdos23.directedMonoMass_fiveCycle_le
+#print axioms Erdos23.exists_weighted_fiveCycle_cut
+#print axioms Erdos23.fiveCycle_has_uncut_pair
+#print axioms Erdos23.fiveCycle_unit_mass_lower
+#print axioms Erdos23.exists_small_permuted_product
+#print axioms Erdos23.exists_cut_half_weight
+#print axioms Erdos23.directedMonoMass_unit_eq
+#print axioms Erdos23.exists_bipartizing_deletion_of_sparse
+#print axioms Erdos23.blowupGraph_triangleFree
+#print axioms Erdos23.sum_function_eval
+#print axioms Erdos23.sum_function_eval_pair
+#print axioms Erdos23.card_pi_split_two
+#print axioms Erdos23.directedMonoMass_blowup_pullback
+#print axioms Erdos23.sum_directedMonoMass_fiber_sample
+#print axioms Erdos23.exists_base_cut_le_blowup
+#print axioms Erdos23.exists_base_uncut_le_blowup
+#print axioms Erdos23.blowup_bipartizing_deletion_iff
+#print axioms Erdos23.sum_ratDegree_eq_two_mul_edges
+#print axioms Erdos23.neighborCut_directedMonoMass_add
+#print axioms Erdos23.sq_sum_le_card_mul_sum_sq_rat
+#print axioms Erdos23.exists_neighborCut_uncut_bound
+#print axioms Erdos23.mantel_edge_bound
+#print axioms Erdos23.exists_bipartizing_deletion_of_dense
+#print axioms Erdos23.exists_bipartizing_deletion_outside_mid_density
+#print axioms Erdos23.concave_quadratic_nonneg_of_endpoints
+#print axioms Erdos23.unicyclic_c4_weighted_shifted_square_bound
+#print axioms Erdos23.cactus_weighted_shifted_square_bound_ge_three
+#print axioms Erdos23.cactus_weighted_shifted_square_bound_two_long
+#print axioms Erdos23.cactus_weighted_shifted_square_bound_two_c4
+#print axioms Erdos23.shortestWalkLength_le_length
+#print axioms Erdos23.forest_path_edge_cut_separates_iff
+#print axioms Erdos23.forest_edge_component_cut_iff
+#print axioms Erdos23.forest_edge_component_separates_iff_delete_unreachable
+#print axioms Erdos23.forest_card_edgeFinset_le
+#print axioms Erdos23.forest_path_length_eq_graphWalkDistance
+#print axioms Erdos23.forest_max_cut_gamma_bound
+#print axioms Erdos23.exists_bipartizing_deletion_of_forest_max_cut
+#print axioms Erdos23.cyclicDist_symm
+#print axioms Erdos23.cyclicDist_le_k
+#print axioms Erdos23.halfCycleCut_boundary_card_le_two
+#print axioms Erdos23.halfCycleCut_separation_count
+#print axioms Erdos23.cyclicDist_le_walk_length
+#print axioms Erdos23.evenCycle_graphWalkDistance_eq_cyclicDist
+#print axioms Erdos23.evenCycle_all_cut_lpq_gamma_bound
+#print axioms Erdos23.sum_sq_le_sq_sum_of_nonneg
+#print axioms Erdos23.exists_bipartizing_deletion_of_partition
+#print axioms Erdos23.exists_bipartizing_deletion_of_connected_components
+#print axioms Erdos23.generalBlowupGraph_triangleFree
+#print axioms Erdos23.sum_pi_eval
+#print axioms Erdos23.sum_pi_eval_pair
+#print axioms Erdos23.card_pi_split_two_dep
+#print axioms Erdos23.directedMonoMass_generalBlowup_pullback
+#print axioms Erdos23.sum_directedMonoMass_generalBlowup_sample
+#print axioms Erdos23.exists_base_cut_le_generalBlowup
+#print axioms Erdos23.exists_generalBlowup_fiveCycle_bipartizing_deletion
+#print axioms Erdos23.fiveCycleGraph_triangleFree
+#print axioms Erdos23.fiveCycleGraph_uncut_ge_one
+#print axioms Erdos23.fiveCycle_uniform_blowup_sharp
+#print axioms Erdos23.unicyclicDist_le_walk_length
+#print axioms Erdos23.unicyclic_graphWalkDistance_eq
+#print axioms Erdos23.unicyclicBridgeCut_boundary_le_one
+#print axioms Erdos23.unicyclicHalfCycleCut_boundary_le_two
+#print axioms Erdos23.unicyclicBridgeCut_separation_count
+#print axioms Erdos23.unicyclic_all_cut_lpq_gamma_bound
+#print axioms Erdos23.exists_indepSet_cut_mantel_bound
+#print axioms Erdos23.exists_bipartizing_deletion_of_large_indep_set
+#print axioms Erdos23.exists_bipartizing_deletion_of_large_degree
+#print axioms Erdos23.exists_bipartizing_deletion_of_deg_product
+#print axioms Erdos23.exists_seeded_disjoint_indep_cut
+#print axioms Erdos23.exists_bipartizing_deletion_of_edge_seeded_cut
+#print axioms Erdos23.addEdge_triangleFree
+#print axioms Erdos23.exists_maximalTriangleFree_supergraph
+#print axioms Erdos23.bipartizing_deletion_of_supergraph
+#print axioms Erdos23.exists_bipartizing_deletion_of_maximalTriangleFree
+#print axioms Erdos23.maximalTriangleFree_exists_walk_le_two
+#print axioms Erdos23.exists_subwalk_getVert
+#print axioms Erdos23.adj_of_walk_length_one
+#print axioms Erdos23.exists_odd_closed_walk_of_not_isBipartite
+#print axioms Erdos23.min_odd_walk_no_three_neighbors
+#print axioms Erdos23.andrasfai_erdos_sos_bipartite
+#print axioms Erdos23.exists_bipartizing_deletion_of_min_degree_gt_two_fifths
+#print axioms Erdos23.directedCrossCount_neighbors_eq_two_mul
+#print axioms Erdos23.sum_directedCrossCount_over_edges
+#print axioms Erdos23.exists_cut_le_edge_sub_homC4
+#print axioms Erdos23.exists_bipartizing_deletion_of_homC4_bound
+#print axioms Erdos23.maximalTriangleFree_connected
+#print axioms Erdos23.erdos23_of_residual_core
+#print axioms Erdos23.sum_sq_le_sq_sum_of_nonneg_real
+#print axioms Erdos23.gamma_bound_of_component_bounds
+#print axioms Erdos23.pseudoforest_unicyclic_components_gamma_bound
+#print axioms Erdos23.ldlt_factorization_psd
+#print axioms Erdos23.schurComplement_symm
+#print axioms Erdos23.rationalLDLTCheck_sound
+#print axioms Erdos23.int_ldlt_factorization_psd
+#print axioms Erdos23.exists_bipartizing_deletion_extend_vertex
+#print axioms Erdos23.bipartizing_deletion_of_equiv
+#print axioms Erdos23.erdos23_of_minimal_residual_core
+#print axioms Erdos23.bipartite_cactus_unified_gamma_bound
+#print axioms Erdos23.o7GlobalBlock5_11_D_nonneg
+#print axioms Erdos23.o7GlobalBlock5_11_ldlt_eq
+#print axioms Erdos23.o7GlobalBlock5_11_psd
+#print axioms Erdos23.o7GlobalBlock5_13_D_nonneg
+#print axioms Erdos23.o7GlobalBlock5_13_ldlt_eq
+#print axioms Erdos23.o7GlobalBlock5_13_psd
+#print axioms Erdos23.five_le_card_of_triangleFree_not_isBipartite
+#print axioms Erdos23.five_le_edges_of_triangleFree_not_isBipartite
+#print axioms Erdos23.triangleFree_of_card_le_four_isBipartite
+#print axioms Erdos23.triangleFree_of_edges_le_four_isBipartite
+#print axioms Erdos23.erdos23_of_card_le_five
+#print axioms Erdos23.residualCore_card_ge_six
+#print axioms Erdos23.o7GlobalBlock5_9_D_nonneg
+#print axioms Erdos23.o7GlobalBlock5_9_ldlt_eq
+#print axioms Erdos23.o7GlobalBlock5_9_psd
+#print axioms Erdos23.o7GlobalBlock5_10_D_nonneg
+#print axioms Erdos23.o7GlobalBlock5_10_ldlt_eq
+#print axioms Erdos23.o7GlobalBlock5_10_psd
+#print axioms Erdos23.o7GlobalBlock1_0_D_nonneg
+#print axioms Erdos23.o7GlobalBlock1_0_ldlt_eq
+#print axioms Erdos23.o7GlobalBlock1_0_psd
+#print axioms Erdos23.o7GlobalBlock5_8_D_nonneg
+#print axioms Erdos23.o7GlobalBlock5_8_ldlt_eq
+#print axioms Erdos23.o7GlobalBlock5_8_psd
+#print axioms Erdos23.o7GlobalBlock5_12_D_nonneg
+#print axioms Erdos23.o7GlobalBlock5_12_ldlt_eq
+#print axioms Erdos23.o7GlobalBlock5_12_psd
+#print axioms Erdos23.o7GlobalBlock5_3_D_nonneg
+#print axioms Erdos23.o7GlobalBlock5_3_ldlt_eq
+#print axioms Erdos23.o7GlobalBlock5_3_psd
+#print axioms Erdos23.o7GlobalBlock5_4_D_nonneg
+#print axioms Erdos23.o7GlobalBlock5_4_ldlt_eq
+#print axioms Erdos23.o7GlobalBlock5_4_psd
+#print axioms Erdos23.o7Graphs_all_triangleFree
+#print axioms Erdos23.o7GlobalLHSDen_pos
+#print axioms Erdos23.o7GlobalCutWeights_valid
+#print axioms Erdos23.o7GlobalLHS_all_neg_int
+#print axioms Erdos23.o7GlobalLHS_all_neg_rat
+#print axioms Erdos23.int_ldlt_factorization_psd_triu
+#print axioms Erdos23.o7GlobalBlock5_5_psd
+#print axioms Erdos23.o7GlobalBlock5_6_psd
+#print axioms Erdos23.o7GlobalBlock5_7_psd
+#print axioms Erdos23.o7GlobalBlock5_1_psd
+#print axioms Erdos23.o7GlobalBlock5_2_psd
+#print axioms Erdos23.o7GlobalBlock5_0_psd
+#print axioms Erdos23.o7GlobalBlock3_2_psd
+#print axioms Erdos23.o7GlobalBlock3_1_psd
+#print axioms Erdos23.o7GlobalBlock3_0_psd
+#print axioms Erdos23.o7CutEdgeSumK0_exact
+#print axioms Erdos23.o7CutEdgeSumK1_exact
+#print axioms Erdos23.o7CutEdgeSumK2_exact
+#print axioms Erdos23.o7CutEdgeSumK3_exact
+#print axioms Erdos23.o7CutEdgeSumK4_exact
+#print axioms Erdos23.o7CutEdgeSumK5_exact
+#print axioms Erdos23.o7LowerTail_Den_pos
+#print axioms Erdos23.o7LowerTail_weights_valid
+#print axioms Erdos23.o7LowerTail_LHS_all_neg_int
+#print axioms Erdos23.o7LowerTail_LHS_all_neg_rat
+#print axioms Erdos23.o7UpperTail_Den_pos
+#print axioms Erdos23.o7UpperTail_weights_valid
+#print axioms Erdos23.o7UpperTail_LHS_all_neg_int
+#print axioms Erdos23.o7UpperTail_LHS_all_neg_rat
+#print axioms Erdos23.o7LowerBlock1_0_psd
+#print axioms Erdos23.o7LowerBlock5_8_psd
+#print axioms Erdos23.o7LowerBlock5_9_psd
+#print axioms Erdos23.o7LowerBlock5_10_psd
+#print axioms Erdos23.o7LowerBlock5_11_psd
+#print axioms Erdos23.o7LowerBlock5_12_psd
+#print axioms Erdos23.o7LowerBlock5_13_psd
+#print axioms Erdos23.o7LowerBlock5_3_psd
+#print axioms Erdos23.o7LowerBlock5_4_psd
+#print axioms Erdos23.o7LowerBlock5_5_psd
+#print axioms Erdos23.o7LowerBlock5_6_psd
+#print axioms Erdos23.o7LowerBlock5_7_psd
+#print axioms Erdos23.o7LowerBlock5_0_psd
+#print axioms Erdos23.o7LowerBlock5_1_psd
+#print axioms Erdos23.o7LowerBlock5_2_psd
+#print axioms Erdos23.o7LowerBlock3_2_psd
+#print axioms Erdos23.o7LowerBlock3_1_psd
+#print axioms Erdos23.o7LowerBlock3_0_psd
+#print axioms Erdos23.o7UpperBlock1_0_psd
+#print axioms Erdos23.o7UpperBlock5_0_psd
+#print axioms Erdos23.o7UpperBlock5_1_psd
+#print axioms Erdos23.o7UpperBlock5_3_psd
+#print axioms Erdos23.o7UpperBlock5_4_psd
+#print axioms Erdos23.o7UpperBlock5_9_psd
+#print axioms Erdos23.o7UpperBlock5_10_psd
+#print axioms Erdos23.o7UpperBlock5_11_psd
+#print axioms Erdos23.o7UpperBlock5_13_psd
+#print axioms Erdos23.o7UpperBlock5_2_psd
+#print axioms Erdos23.o7UpperBlock5_5_psd
+#print axioms Erdos23.o7UpperBlock5_6_psd
+#print axioms Erdos23.o7UpperBlock5_7_psd
+#print axioms Erdos23.o7UpperBlock5_8_psd
+#print axioms Erdos23.o7UpperBlock5_12_psd
+#print axioms Erdos23.o7UpperBlock3_2_psd
+#print axioms Erdos23.o7UpperBlock3_1_psd
+#print axioms Erdos23.o7UpperBlock3_0_psd
+#print axioms Erdos23.clebschGraph_triangleFree
+#print axioms Erdos23.clebschGraph_five_regular
+#print axioms Erdos23.clebschGraph_edge_card
+#print axioms Erdos23.clebschGraph_bipartizing_deletion_eight
+#print axioms Erdos23.loc8_block_count
+#print axioms Erdos23.loc8_all_sigmas_triangleFree
+#print axioms Erdos23.loc8_all_perms_bijective
+#print axioms Erdos23.o7Graphs_edgeCount_matches_basis
+#print axioms Erdos23.o7Graphs_pairwise_distinct
+#print axioms Erdos23.o7Global_bound_vs_target
+#print axioms Erdos23.comap_embedding_triangleFree
+#print axioms Erdos23.embedding_fin7_card_pos
+#print axioms Erdos23.order7_sampling_average_neg
+#print axioms Erdos23.count_embeddings_fixing_pair
+#print axioms Erdos23.order7_expected_edge_density_eq
+#print axioms Erdos23.bipartizing_deletion_of_directed_uncut_density_le
+#print axioms Erdos23.minimalNonBipResidualCore_connected
+#print axioms Erdos23.minimalNonBipResidualCore_degree_ge_two_of_card_ge_seven
+#print axioms Erdos23.erdos23_of_minimal_nonbip_residual_core
